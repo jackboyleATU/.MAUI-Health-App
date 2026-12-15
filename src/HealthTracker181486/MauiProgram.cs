@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
 using HealthTracker181486.Data;
+using HealthTracker181486.Services;
 
 namespace HealthTracker181486
 {
@@ -31,6 +32,10 @@ namespace HealthTracker181486
             builder.Services.AddSingleton<GoalRepository>();
             builder.Services.AddSingleton<HealthMeasurementRepository>();
             builder.Services.AddSingleton<SleepSessionRepository>();
+
+            builder.Services.AddSingleton<IPreferences>(Preferences.Default);
+            builder.Services.AddSingleton<ISettingsService, SettingsService>();
+            builder.Services.AddSingleton<IProfileService, ProfileService>();
 
             return builder.Build();
         }
