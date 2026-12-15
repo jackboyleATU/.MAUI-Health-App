@@ -26,5 +26,14 @@ namespace HealthTracker181486.Data
             return await db.Table<HealthMeasurement>().Where(m => m.UserId == userId && m.MeasurementTypeId == measurementTypeId && m.RecordedAt >= fromUtc && m.RecordedAt < toUtc).OrderBy(m => m.RecordedAt).ToListAsync();
         }
 
+        public async Task<List<HealthMeasurement>> GetRecentAsync(int userId, int count, DataSource? source = null)
+        {
+            var db = await GetConnectionAsync();
+            var query = db.Table<HealthMeasurement>().Where(m => m.UserId == userId);
+            if (source is DataSource only)
+                query = query.Where(m => m.Source == only);
+            return await query.OrderByDescending(m => m.RecordedAt).Take(count).ToListAsync();
+        }
+
     }
 }

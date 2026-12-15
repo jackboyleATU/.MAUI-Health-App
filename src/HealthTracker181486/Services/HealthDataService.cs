@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using HealthTracker181486.Models;
 using HealthTracker181486.Data;
-using Android.Health.Connect.DataTypes;
 
 namespace HealthTracker181486.Services
 {
