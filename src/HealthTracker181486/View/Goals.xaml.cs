@@ -1,17 +1,21 @@
+using HealthTracker181486.ViewModels;
+
 namespace HealthTracker181486.View;
 
 public partial class Goals : ContentPage
 {
-	public Goals()
-	{
-		InitializeComponent();
-	}
+    readonly GoalsViewModel _viewModel;
 
-	async void OnGoalTapped(object sender, TappedEventArgs e)
+    public Goals(GoalsViewModel viewModel)
     {
-        if(e.Parameter is string goal)
-		{
-			await Shell.Current.GoToAsync($"SetGoal?goal={goal}");
-		}
+        InitializeComponent();
+        BindingContext = _viewModel = viewModel;
+    }
+
+    // Reloads after returning from Set Goal
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

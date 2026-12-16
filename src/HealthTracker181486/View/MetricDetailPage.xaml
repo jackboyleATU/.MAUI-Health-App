@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:HealthTracker181486.Controls"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             x:Class="HealthTracker181486.View.MetricDetailPage"
+             x:DataType="vm:MetricDetailViewModel"
+             Title="{Binding Title}"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="SetGoalItem" Text="Set goal" Order="Secondary" Command="{Binding SetGoalCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Day selector: 48x48 buttons with a 24-unit icon inside -->
+            <Grid ColumnDefinitions="56,*,56" Margin="8,4,8,8">
+                <ImageButton Source="chevronleft.png" WidthRequest="48" HeightRequest="48" Padding="12"
+                             BackgroundColor="Transparent" Command="{Binding PreviousDayCommand}"
+                             SemanticProperties.Description="Previous day" />
+                <Border Grid.Column="1" HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 28"
+                        BackgroundColor="{StaticResource BackgroundLight}">
+                    <Label Text="{Binding DayText}" TextColor="White" FontSize="22"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <ImageButton Grid.Column="2" Source="chevronright.png" WidthRequest="48" HeightRequest="48" Padding="12"
+                             BackgroundColor="Transparent" Command="{Binding NextDayCommand}"
+                             SemanticProperties.Description="Next day">
+                    <ImageButton.Triggers>
+                        <Trigger TargetType="ImageButton" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.3" />
+                        </Trigger>
+                    </ImageButton.Triggers>
+                </ImageButton>
+            </Grid>
+
+            <!-- Headline -->
+            <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                    SemanticProperties.Description="{Binding HeadlineDescription}">
+                <VerticalStackLayout Spacing="8" Padding="8" VerticalOptions="Center">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding ValueText}" FontSize="32" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="{Binding UnitText}" FontSize="18" TextColor="White" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding SecondaryText}" FontSize="16" TextColor="LightGray"
+                               HorizontalTextAlignment="End" VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout IsVisible="{Binding HasGoal}" Spacing="10" Margin="0,8,0,0">
+                        <controls:RoundedProgressBar Progress="{Binding Progress}" ProgressColor="{Binding AccentColor}" />
+                        <Label Text="{Binding GoalText}" FontSize="14" TextColor="#B5B3B8" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Steps / calories through the day -->
+            <Border Style="{StaticResource Tile}" HeightRequest="300" BackgroundColor="{StaticResource BackgroundLight}"
+                    IsVisible="{Binding ShowDayChart}">
+                <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                    <Label Text="{Binding DayChartTitle}" TextColor="White" FontSize="20" />
+                    <controls:BarChartView Grid.Row="1" Values="{Binding DaySeries}" BarColor="{Binding AccentColor}"
+                                           HourAxis="True" SemanticProperties.Description="{Binding DayChartDescription}" />
+                </Grid>
+            </Border>
+
+            <!-- Heart rate through the day -->
+            <Border Style="{StaticResource Tile}" HeightRequest="300" BackgroundColor="{StaticResource BackgroundLight}"
+                    IsVisible="{Binding ShowHeartRateChart}">
+                <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                    <Label Text="Heart rate through the day" TextColor="White" FontSize="20" />
+                    <controls:HeartRateChartView Grid.Row="1" Min="{Binding HeartMin}" Max="{Binding HeartMax}"
+                                                 SemanticProperties.Description="Heart rate range for each half hour. Tap a bar to see its highest reading." />
+                </Grid>
+            </Border>
+
+            <!-- Last 7 days -->
+            <Border Style="{StaticResource Tile}" HeightRequest="240" BackgroundColor="{StaticResource BackgroundLight}">
+                <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                    <Label Text="{Binding WeekChartTitle}" TextColor="White" FontSize="20" />
+                    <controls:BarChartView Grid.Row="1" Values="{Binding WeekSeries}" BarLabels="{Binding WeekLabels}"
+                                           HighlightIndex="6" BarColor="{Binding AccentColor}"
+                                           SemanticProperties.Description="{Binding WeekChartDescription}" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

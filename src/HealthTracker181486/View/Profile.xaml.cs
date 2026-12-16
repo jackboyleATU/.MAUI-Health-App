@@ -1,19 +1,21 @@
+using HealthTracker181486.ViewModels;
+
 namespace HealthTracker181486.View;
 
 public partial class Profile : ContentPage
 {
-	public Profile()
-	{
-		InitializeComponent();
-	}
+    readonly ProfileViewModel _viewModel;
 
-	async void OnEditClicked(object sender, EventArgs e)
+    public Profile(ProfileViewModel viewModel)
     {
-        await Shell.Current.GoToAsync("EditProfile");
+        InitializeComponent();
+        BindingContext = _viewModel = viewModel;
     }
 
-	async void OnSignOutTapped(object? sender, TappedEventArgs e)
-	{
-		await DisplayAlertAsync("Signed Out", "You have been signed out.", "OK");
+    // Reload every time, so returning from Edit Profile shows the new details
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

@@ -1,30 +1,48 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
              x:Class="HealthTracker181486.View.ExerciseActive"
-             Title="Begin Exercise"
-             Shell.TitleColor="white"
-             Shell.ForegroundColor="white"
+             x:DataType="vm:ExerciseActiveViewModel"
+             Title="{Binding ExerciseName}"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
              BackgroundColor="{StaticResource Background}">
 
-    <Grid RowDefinitions="Auto,*,Auto" Padding="16,0,16,32">
+    <Grid RowDefinitions="*,Auto" Padding="16,0,16,32">
 
-        <Label x:Name="TitleLabel" Text="Exercise" TextColor="White" FontSize="28" FontAttributes="Bold" VerticalOptions="Center" />
-
-
-
-        <HorizontalStackLayout Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center">
-            <Label x:Name="TimeLabel" Text="00:00" TextColor="white" FontSize="64" />
-            <Label x:Name="HundredthsLabel" Text=".00" TextColor="LightGray" FontSize="28" />
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                               SemanticProperties.Description="{Binding TimeText, StringFormat='Elapsed time {0}'}">
+            <Label Text="{Binding TimeText}" TextColor="White" FontSize="64" FontFamily="OpenSansRegular" />
+            <Label Text="{Binding HundredthsText}" TextColor="LightGray" FontSize="28" />
         </HorizontalStackLayout>
 
-        <VerticalStackLayout Grid.Row="2" Spacing="24">
+        <VerticalStackLayout Grid.Row="1" Spacing="24">
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="48">
-                <Button x:Name="ResetButton" Text="Reset" WidthRequest="96" HeightRequest="96" CornerRadius="48" BackgroundColor="#646368" TextColor="White" FontSize="18" IsEnabled="False" Opacity="0.4" Clicked="OnResetClicked" />
-                <Button x:Name="StartPauseButton" Text="Start" WidthRequest="96" HeightRequest="96" CornerRadius="48" BackgroundColor="#4F9249" TextColor="White" FontSize="18" Clicked="OnStartPauseClicked" />
+                <Button Text="Reset" WidthRequest="96" HeightRequest="96" CornerRadius="48" BackgroundColor="#646368"
+                        TextColor="White" FontSize="18" Command="{Binding ResetCommand}" IsEnabled="{Binding HasStarted}">
+                    <Button.Triggers>
+                        <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Start" WidthRequest="96" HeightRequest="96" CornerRadius="48" BackgroundColor="#4F9249"
+                        TextColor="White" FontSize="18" Command="{Binding StartPauseCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding HasStarted}" Value="True">
+                            <Setter Property="Text" Value="Resume" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsRunning}" Value="True">
+                            <Setter Property="Text" Value="Pause" />
+                            <Setter Property="BackgroundColor" Value="#DB6954" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
             </HorizontalStackLayout>
 
-            <Button Text="Finish" HeightRequest="56" CornerRadius="28" BackgroundColor="#3A3A3C" TextColor="White" FontSize="18" Clicked="OnFinishClicked" />
+            <Button Text="Finish and save" HeightRequest="56" CornerRadius="28" BackgroundColor="#3A3A3C" TextColor="White"
+                    FontSize="18" Command="{Binding FinishCommand}" IsEnabled="{Binding HasStarted}" />
         </VerticalStackLayout>
     </Grid>
 </ContentPage>

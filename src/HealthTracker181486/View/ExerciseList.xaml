@@ -1,87 +1,58 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:services="clr-namespace:HealthTracker181486.Services"
              x:Class="HealthTracker181486.View.ExerciseList"
-             Title="Exercise List"
-             Shell.TitleColor="white"
-             Shell.ForegroundColor="white"
+             x:DataType="vm:ExerciseHistoryViewModel"
+             Title="Exercise"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
              BackgroundColor="{StaticResource Background}">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem IconImageSource="plus.png" Clicked="OnAddClicked" />
+        <ToolbarItem IconImageSource="plus.png" Text="Start exercise" Command="{Binding AddCommand}" />
+        <ToolbarItem Text="Log a past workout" Order="Secondary" Command="{Binding LogPastCommand}" />
     </ContentPage.ToolbarItems>
 
-    <ScrollView>
-        <VerticalStackLayout Padding="16,16,16,16" Spacing="12">
-            
-            <Border Style="{StaticResource Tile}">
-                <Grid ColumnDefinitions="120,*">
-                    <!-- Image -->
-                    <Image Source="walking.png" HorizontalOptions="Start" WidthRequest="100" HeightRequest="100" />
-                    <Grid Grid.Column="1" RowDefinitions="*,*">
-                        <!-- Exercise name -->
-                        <Label Text="Walking" TextColor="White" FontSize="25" VerticalOptions="Center"/>
-                        <Grid Grid.Row="1" ColumnDefinitions="160,*">
-                            <!-- Steps -->
-                            <Label Text="1000 steps" TextColor="White" FontSize="30" />
-                            <!-- Distance -->
-                            <Label Text="1.0 km" TextColor="LightGray" Grid.Column="1" FontSize="15" Margin="0,10,0,0"/>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Border>
+    <CollectionView ItemsSource="{Binding Items}" Margin="16,0">
 
-            <Border Style="{StaticResource Tile}">
-                <Grid ColumnDefinitions="120,*">
-                    <!-- Image -->
-                    <Image Source="running.png" HorizontalOptions="Start" WidthRequest="100" HeightRequest="100" />
-                    <Grid Grid.Column="1" RowDefinitions="*,*">
-                        <!-- Exercise name -->
-                        <Label Text="Running" TextColor="White" FontSize="25" VerticalOptions="Center"/>
-                        <Grid Grid.Row="1" ColumnDefinitions="160,*">
-                            <!-- Steps -->
-                            <Label Text="1000 steps" TextColor="White" FontSize="30" />
-                            <!-- Distance -->
-                            <Label Text="1.0 km" TextColor="LightGray" Grid.Column="1" FontSize="15" Margin="0,10,0,0"/>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Border>
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="0,16" Spacing="4">
+                <Label Text="Last 7 days" TextColor="#B5B3B8" FontSize="15" />
+                <Label Text="{Binding WeekSummary}" TextColor="White" FontSize="22" FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
 
-            <Border Style="{StaticResource Tile}">
-                <Grid ColumnDefinitions="120,*">
-                    <!-- Image -->
-                    <Image Source="bike.png" HorizontalOptions="Start" WidthRequest="100" HeightRequest="100" />
-                    <Grid Grid.Column="1" RowDefinitions="*,*">
-                        <!-- Exercise name -->
-                        <Label Text="Cycling" TextColor="White" FontSize="25" VerticalOptions="Center"/>
-                        <Grid Grid.Row="1" ColumnDefinitions="160,*">
-                            <!-- Steps -->
-                            <Label Text="2.6 km" TextColor="White" FontSize="30" />
-                            <!-- Distance -->
-                            <Label Text="243 cal" TextColor="LightGray" Grid.Column="1" FontSize="15" Margin="0,10,0,0"/>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Border>
-            <Border Style="{StaticResource Tile}">
-                <Grid ColumnDefinitions="120,*">
-                    <!-- Image -->
-                    <Image Source="football.png" HorizontalOptions="Start" WidthRequest="100" HeightRequest="100" />
-                    <Grid Grid.Column="1" RowDefinitions="*,*">
-                        <!-- Exercise name -->
-                        <Label Text="Football" TextColor="White" FontSize="25" VerticalOptions="Center"/>
-                        <Grid Grid.Row="1" ColumnDefinitions="160,*">
-                            <!-- Steps -->
-                            <Label Text="1000 steps" TextColor="White" FontSize="30" />
-                            <!-- Distance -->
-                            <Label Text="243 cal" TextColor="LightGray" Grid.Column="1" FontSize="15" Margin="0,10,0,0"/>
-                        </Grid>
-                    </Grid>
-                </Grid>
-            </Border>
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+        </CollectionView.ItemsLayout>
 
-        </VerticalStackLayout>
-    </ScrollView>
-    
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="services:ExerciseHistoryItem">
+                <Border Style="{StaticResource Card}" Padding="16"
+                        SemanticProperties.Description="{Binding Type.Name, StringFormat='{0} workout'}">
+                    <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                        <Image Source="{Binding Type.IconValue}" WidthRequest="48" HeightRequest="48" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="{Binding Type.Name}" TextColor="White" FontSize="20" />
+                            <Label Text="{Binding DateText}" TextColor="#B5B3B8" FontSize="14" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                            <Label Text="{Binding DurationText}" TextColor="White" FontSize="20" HorizontalTextAlignment="End" />
+                            <Label Text="{Binding DetailText}" TextColor="#B5B3B8" FontSize="14" HorizontalTextAlignment="End" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+        <CollectionView.EmptyView>
+            <VerticalStackLayout Padding="24" Spacing="16" HorizontalOptions="Center">
+                <Label Text="No workouts yet" TextColor="White" FontSize="20" HorizontalTextAlignment="Center" />
+                <Button Text="Start an exercise" Command="{Binding AddCommand}" BackgroundColor="#4F9249"
+                        TextColor="White" CornerRadius="24" HeightRequest="48" />
+            </VerticalStackLayout>
+        </CollectionView.EmptyView>
+    </CollectionView>
 </ContentPage>

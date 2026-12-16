@@ -20,6 +20,15 @@
     <Color x:Key="MidnightBlue">#190649</Color>
     <Color x:Key="OffBlack">#1f1f1f</Color>
 
+    <Color x:Key="StepsColor">#44D211</Color>
+    <Color x:Key="FadedStepsColor">#2A3318</Color>
+    <Color x:Key="CaloriesColor">#3DA5D9</Color>
+    <Color x:Key="FadedCaloriesColor">#102b39</Color>
+    <Color x:Key="SleepColor">#7950F2</Color>
+    <Color x:Key="FadedSleepColor">#201540</Color>
+    <Color x:Key="HeartRateColor">#fa5353</Color>
+    <Color x:Key="FadedHeartRateColor">#1f0a0a</Color>
+
     <Color x:Key="Gray100">#E1E1E1</Color>
     <Color x:Key="Gray200">#C8C8C8</Color>
     <Color x:Key="Gray300">#ACACAC</Color>
