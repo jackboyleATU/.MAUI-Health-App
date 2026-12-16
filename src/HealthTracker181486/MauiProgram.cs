@@ -1,7 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using CommunityToolkit.Maui;
+﻿using CommunityToolkit.Maui;
 using HealthTracker181486.Data;
 using HealthTracker181486.Services;
+using HealthTracker181486.View;
+using HealthTracker181486.ViewModels;
+using Microsoft.Extensions.Logging;
 
 namespace HealthTracker181486
 {
@@ -41,6 +43,12 @@ namespace HealthTracker181486
             builder.Services.AddSingleton<IExerciseService, ExerciseService>();
             builder.Services.AddSingleton<IMeasurementService, MeasurementService>();
 
+
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<EditProfile>();
+            builder.Services.AddTransient<ProfileFormViewModel>();
+            builder.Services.AddTransient<Profile>();
+            builder.Services.AddTransient<ProfileViewModel>();
 
             return builder.Build();
         }
