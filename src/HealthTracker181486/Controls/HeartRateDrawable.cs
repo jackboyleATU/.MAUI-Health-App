@@ -22,13 +22,8 @@ namespace HealthTracker181486.Controls
 
         public HeartRateDrawable()
         {
-            Set(4, 68, 84); Set(5, 60, 76); Set(6, 56, 74); Set(7, 52, 78);
-            Set(8, 50, 72); Set(9, 53, 70); Set(10, 60, 66); Set(11, 50, 74);
-            Set(12, 54, 82); Set(13, 50, 68); Set(14, 52, 70); Set(15, 50, 66);
-            Set(17, 60, 100); Set(18, 62, 94); Set(19, 66, 96);
-        }
 
-        void Set(int slot, float min, float max) { Min[slot] = min; Max[slot] = max; }
+        }
 
         public int SlotFromX(float x, float width)
         {

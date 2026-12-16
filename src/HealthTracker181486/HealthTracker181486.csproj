@@ -48,20 +48,20 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- App Icon -->
+		<!-- App icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 
-		<!-- Splash Screen -->
+		<!-- Splash screen -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		
-		<!-- Custom Fonts -->
+
+		<!-- Custom fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
 
-		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<!-- Raw assets -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
@@ -74,25 +74,21 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Compile Update="View\HeartRatePage.xaml.cs">
-	    <DependentUpon>HeartRatePage.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="View\ExerciseList.xaml.cs">
 	    <DependentUpon>ExerciseList.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="View\SleepPage.xaml.cs">
-	    <DependentUpon>SleepPage.xaml</DependentUpon>
+	  <Compile Update="View\MetricDetailPage.xaml.cs">
+	    <DependentUpon>MetricDetailPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="View\Goals.xaml.cs">
 	    <DependentUpon>Goals.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="View\CaloriesPage.xaml.cs">
-	    <DependentUpon>CaloriesPage.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="View\Trends.xaml.cs">
 	    <DependentUpon>Trends.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
+	
+	
 
 	<ItemGroup>
 	  <MauiXaml Update="View\About.xaml">
@@ -107,10 +103,10 @@
 	  <MauiXaml Update="View\ExerciseActive.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\HeartRatePage.xaml">
+	  <MauiXaml Update="View\ExerciseList.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\ExerciseList.xaml">
+	  <MauiXaml Update="View\MetricDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\SetGoal.xaml">
@@ -119,16 +115,7 @@
 	  <MauiXaml Update="View\Settings.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="View\SleepPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
 	  <MauiXaml Update="View\Goals.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="View\CaloriesPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="View\StepsPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\Trends.xaml">
