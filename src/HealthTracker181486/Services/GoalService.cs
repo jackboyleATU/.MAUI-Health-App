@@ -28,12 +28,12 @@ namespace HealthTracker181486.Services
         readonly IRepository<GoalType> _goalTypes;
         readonly IHealthDataService _health;
 
-        public GoalService(IProfileService profile, GoalRepository goals, IRepository<GoalType> goalTypes, IHealthDataService heath)
+        public GoalService(IProfileService profile, GoalRepository goals, IRepository<GoalType> goalTypes, IHealthDataService health)
         {
             _profile = profile;
             _goals = goals;
             _goalTypes = goalTypes;
-            _health = heath;
+            _health = health;
         }
 
         public Task<List<GoalType>> GetGoalTypesAsync() => _goalTypes.GetAllAsync();
@@ -83,6 +83,6 @@ namespace HealthTracker181486.Services
         }
 
         public static string FormatTarget(GoalType type, double value) =>
-            type.Unit == "minutes" ? $"{value / 60:0.#} hours" : $"{value:N0}{type.Unit}";
+            type.Unit == "minutes" ? $"{value / 60:0.#} hours" : $"{value:N0} {type.Unit}";
     }
 }
