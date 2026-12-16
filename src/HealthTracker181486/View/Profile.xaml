@@ -96,7 +96,7 @@
                         <Label Text="Age" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-            </Grid
+            </Grid>
 
         </VerticalStackLayout>
     </ScrollView>

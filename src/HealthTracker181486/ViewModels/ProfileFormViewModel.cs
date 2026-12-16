@@ -51,34 +51,34 @@ namespace HealthTracker181486.ViewModels
         async Task LoadAsync()
         {
             _existing = await _profile.GetCurrentUserAsync();
-            isCreating = _existing is null;
-            title = isCreating ? "Create your profile" : "Edit profile";
-            saveButtonText = isCreating ? "Create profile" : "Save changes";
+            IsCreating = _existing is null;
+            Title = IsCreating ? "Create your profile" : "Edit profile";
+            SaveButtonText = IsCreating ? "Create profile" : "Save changes";
 
             if (_existing is null) return;
 
             Name = _existing.Name;
             Email = _existing.Email;
-            dateOfBirth = _existing.DateOfBirth;
-            sexIndex = (int)_existing.Sex - 1;
-            heightText = _existing.HeightCm.ToString("0.#");
-            weightText = _existing.WeightKg.ToString("0.#");
+            DateOfBirth = _existing.DateOfBirth;
+            SexIndex = (int)_existing.Sex - 1;
+            HeightText = _existing.HeightCm.ToString("0.#");
+            WeightText = _existing.WeightKg.ToString("0.#");
         }
 
         [RelayCommand]
         async Task SaveAsync()
         {
-            double? height = double.TryParse(heightText, out var h) ? h : null;
-            double? weight = double.TryParse(weightText, out var w) ? w : null;
+            double? height = double.TryParse(HeightText, out var h) ? h : null;
+            double? weight = double.TryParse(WeightText, out var w) ? w : null;
             var sex = SexIndex >= 0 ? (Sex)(SexIndex + 1) : Sex.NotSpecified;
 
             var errors = ProfileValidator.Validate(Name, Email, DateOfBirth, sex, height, weight, DateTime.Today);
-            nameError = errors.GetValueOrDefault("Name");
-            emailError = errors.GetValueOrDefault("Email");
-            dateOfBirthError = errors.GetValueOrDefault("DateOfBirth");
-            sexError = errors.GetValueOrDefault("Sex");
-            heightError = errors.GetValueOrDefault("Height");
-            weightError = errors.GetValueOrDefault("Weight");
+            NameError = errors.GetValueOrDefault("Name");
+            EmailError = errors.GetValueOrDefault("Email");
+            DateOfBirthError = errors.GetValueOrDefault("DateOfBirth");
+            SexError = errors.GetValueOrDefault("Sex");
+            HeightError = errors.GetValueOrDefault("Height");
+            WeightError = errors.GetValueOrDefault("Weight");
             if (errors.Count > 0) return;
 
             var user = _existing ?? new User();
@@ -89,10 +89,16 @@ namespace HealthTracker181486.ViewModels
             user.HeightCm = height!.Value;
             user.WeightKg = weight!.Value;
 
-            isBusy = true;
+            IsBusy = true;
             try
             {
                 if (IsCreating)
+                {
+                    await _profile.CreateProfileAsync(user);
+                    await Shell.Current.DisplayAlertAsync("Welcome to HealthTrack",
+                        "Your profile is ready. 90 days of simulated wearable data have been added so you can explore the app.", "OK");
+                }
+                else
                 {
                     await _profile.UpdateProfileAsync(user);
                     await Shell.Current.DisplayAlertAsync("Profile saved", "Your details have been updated.", "OK");

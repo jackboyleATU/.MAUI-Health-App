@@ -1,167 +1,182 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HealthTracker181486.MainPage">
-
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             x:Class="HealthTracker181486.MainPage"
+             x:DataType="vm:DashboardViewModel">
 
     <Grid BackgroundColor="{StaticResource Background}">
-        
-
         <ScrollView>
-            <VerticalStackLayout Padding="16,16,16,16" Spacing="12">
+            <VerticalStackLayout Padding="16" Spacing="12">
 
-                <!-- Title, Profile Button, Menu Button-->
+                <!-- Title, profile, menu -->
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" Margin="8,8,8,4">
-                    <Label Text="Health App" TextColor="White" FontSize="32" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Label Text="HealthTrack" TextColor="White" FontSize="32" FontAttributes="Bold" VerticalOptions="Center"
+                           SemanticProperties.HeadingLevel="Level1" />
                     <Border Grid.Column="1" WidthRequest="48" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 24"
-                            BackgroundColor="#8FD3A8">
-                        <Label Text="P" HorizontalOptions="Center" VerticalOptions="Center" />
+                            BackgroundColor="#8FD3A8" SemanticProperties.Description="Open your profile">
+                        <Label Text="{Binding Initial}" TextColor="White" FontSize="20" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnProfileTapped" />
+                            <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="Profile" />
                         </Border.GestureRecognizers>
                     </Border>
-                    <Image Source="threedots.png" Grid.Column="2"
-                           WidthRequest="28" HeightRequest="28" >
-                        <Image.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnMenuTapped" />
-                        </Image.GestureRecognizers>
-                    </Image>
+                    <Border Grid.Column="2" WidthRequest="48" HeightRequest="48" StrokeThickness="0" BackgroundColor="Transparent"
+                            SemanticProperties.Description="Menu">
+                        <Image Source="threedots.png" WidthRequest="28" HeightRequest="28" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowMenuCommand}" />
+                        </Border.GestureRecognizers>
+                    </Border>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
 
-                    <!-- Steps Tile -->
-                    <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}">
+                    <!-- Steps -->
+                    <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                            SemanticProperties.Description="{Binding StepsDescription}">
                         <Grid>
-                            <Label Text="Daily Steps" TextColor="{StaticResource White}" FontSize="18"/>
-                            <Grid VerticalOptions="End" HorizontalOptions="Center" Margin="0,0,0,0">
+                            <VerticalStackLayout>
+                                <Label Text="Daily Steps" TextColor="White" FontSize="18" />
+                            </VerticalStackLayout>
+                            <Grid VerticalOptions="End" HorizontalOptions="Center">
                                 <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#2A3318" StrokeThickness="8" />
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="LimeGreen" StrokeThickness="8" StrokeLineCap="Round" StrokeDashArray="20.2, 30" Rotation="-90"/>
-                                <Image Source="walking.png" WidthRequest="50" HeightRequest="50"/>
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="LimeGreen" StrokeThickness="8"
+                                         StrokeLineCap="Round" StrokeDashArray="{Binding StepsRing}" Rotation="-90" />
+                                <Image Source="walking.png" WidthRequest="50" HeightRequest="50" />
                             </Grid>
                         </Grid>
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer CommandParameter="Steps" Tapped="OnTileTapped" />
+                            <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="Steps" />
                         </Border.GestureRecognizers>
                     </Border>
 
-                    <!-- Calories Tile -->
-                    <Border Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}">
+                    <!-- Calories -->
+                    <Border Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                            SemanticProperties.Description="{Binding CaloriesDescription}">
                         <Grid>
-                            <Label Text="Daily Calories" TextColor="{StaticResource White}" FontSize="18"/>
-                            <Grid VerticalOptions="End" HorizontalOptions="Center" Margin="0,0,0,0">
+                            <VerticalStackLayout>
+                                <Label Text="Daily Calories" TextColor="White" FontSize="18" />
+                            </VerticalStackLayout>
+                            <Grid VerticalOptions="End" HorizontalOptions="Center">
                                 <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#470000" StrokeThickness="8" />
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#D10000" StrokeThickness="8" StrokeLineCap="Round" StrokeDashArray="20.2, 30" Rotation="-90"/>
-                                <Image Source="fire.png" WidthRequest="50" HeightRequest="50"/>
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#D10000" StrokeThickness="8"
+                                         StrokeLineCap="Round" StrokeDashArray="{Binding CaloriesRing}" Rotation="-90" />
+                                <Image Source="fire.png" WidthRequest="50" HeightRequest="50" />
                             </Grid>
                         </Grid>
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer CommandParameter="Calories" Tapped="OnTileTapped" />
+                            <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="Calories" />
                         </Border.GestureRecognizers>
                     </Border>
 
-                    <!-- Heart Rate Tile -->
-                    <Border Grid.Row="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}">
+                    <!-- Heart rate -->
+                    <Border Grid.Row="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                            SemanticProperties.Description="{Binding HeartRateDescription}">
                         <Grid>
-                            <Label Text="Heart Rate" TextColor="{StaticResource White}" FontSize="18"/>
-                            <Grid VerticalOptions="Center" HorizontalOptions="Center" Margin="0,20,0,0" ColumnSpacing="10">
-                                <Image Source="heart.png" WidthRequest="100" HeightRequest="100"/>
-                                <Label Text="78" TextColor="white" FontSize="40" VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Text="Heart Rate" TextColor="White" FontSize="18" />
+                            <Grid VerticalOptions="Center" HorizontalOptions="Center" Margin="0,20,0,0">
+                                <Image Source="heart.png" WidthRequest="100" HeightRequest="100" />
+                                <Label Text="{Binding HeartRateText}" TextColor="White" FontSize="36"
+                                       VerticalOptions="Center" HorizontalOptions="Center" />
                             </Grid>
                         </Grid>
-
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer CommandParameter="HeartRate" Tapped="OnTileTapped" />
+                            <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="HeartRate" />
                         </Border.GestureRecognizers>
                     </Border>
 
-                    <!-- Sleep Tile -->
-                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}">
-                        <Grid>
-                            <Label Text="Sleep" TextColor="{StaticResource White}" FontSize="18"/>
-                            <Image Source="moon.png" WidthRequest="65" HeightRequest="65" HorizontalOptions="Start" Margin="0,20,0,0"/>
-                            <Label Text="7" TextColor="White" FontSize="30" HorizontalOptions="Center" FontAttributes="Bold" Margin="10,40,0,0"/>
-                            <Label Text="H" TextColor="White" FontSize="15" HorizontalOptions="Center" Margin="90,50,0,0"/>
-                            <Label Text="24" TextColor="White" FontSize="25" HorizontalOptions="Center" FontAttributes="Bold" Margin="20,80,0,0"/>
-                            <Label Text="Min" TextColor="White" FontSize="15" HorizontalOptions="Center" Margin="100,90,0,0"/>
+                    <!-- Sleep -->
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                            SemanticProperties.Description="{Binding SleepDescription}">
+                        <Grid RowDefinitions="Auto,*">
+                            <Label Text="Sleep" TextColor="White" FontSize="18" />
+                            <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="8" VerticalOptions="Center">
+                                <Image Source="moon.png" WidthRequest="56" HeightRequest="56" />
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label TextColor="White">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding SleepHoursText}" FontSize="30" FontAttributes="Bold" />
+                                                <Span Text=" h" FontSize="15" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <Label TextColor="White">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding SleepMinutesText}" FontSize="25" FontAttributes="Bold" />
+                                                <Span Text=" min" FontSize="15" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Grid>
                         </Grid>
-
                         <Border.GestureRecognizers>
-                            <TapGestureRecognizer CommandParameter="Sleep" Tapped="OnTileTapped" />
+                            <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="Sleep" />
                         </Border.GestureRecognizers>
                     </Border>
-
-
                 </Grid>
 
-                <!-- Exercise Multi Select -->
+                <!-- Exercise -->
                 <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}" HeightRequest="200">
-
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="ExerciseList" Tapped="OnTileTapped" />
-                    </Border.GestureRecognizers>
-
                     <Grid RowDefinitions="Auto,*" RowSpacing="8">
-                        <Label Text="Exercise" TextColor="{StaticResource White}" FontSize="18"/>
+                        <Label Text="Exercise" TextColor="White" FontSize="18" SemanticProperties.Description="Exercise history">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="ExerciseList" />
+                            </Label.GestureRecognizers>
+                        </Label>
 
                         <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" VerticalOptions="End">
-
-                            <!-- Walking Button -->
                             <VerticalStackLayout Spacing="8">
-                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="Green">
-                                    <Image Source="walking.png" HeightRequest="50" WidthRequest="50" HorizontalOptions="Center" VerticalOptions="Center"/>
-
+                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="Green"
+                                        SemanticProperties.Description="Start a walk">
+                                    <Image Source="walking.png" HeightRequest="50" WidthRequest="50" />
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer  CommandParameter="Walking" Tapped="OnExerciseTapped" />
+                                        <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Walking" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Walking" TextColor="white" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Label Text="Walking" TextColor="White" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
-                            <!-- Running Button -->
                             <VerticalStackLayout Grid.Column="1" Spacing="8">
-                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#73841f">
-                                    <Image Source="running.png" HeightRequest="50" WidthRequest="50" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                    
+                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#73841f"
+                                        SemanticProperties.Description="Start a run">
+                                    <Image Source="running.png" HeightRequest="50" WidthRequest="50" />
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer CommandParameter="Running" Tapped="OnExerciseTapped" />
+                                        <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Running" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Running" TextColor="white" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Label Text="Running" TextColor="White" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
-                            <!-- Biking Button -->
                             <VerticalStackLayout Grid.Column="2" Spacing="8">
-                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#da6954">
-                                    <Image Source="bike.png" HeightRequest="50" WidthRequest="50" HorizontalOptions="Center" VerticalOptions="Center"/>
-
+                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#da6954"
+                                        SemanticProperties.Description="Start a bike ride">
+                                    <Image Source="bike.png" HeightRequest="50" WidthRequest="50" />
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer CommandParameter="Biking" Tapped="OnExerciseTapped" />
+                                        <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Cycling" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Biking" TextColor="white" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Label Text="Cycling" TextColor="White" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
-                            <!-- More Button -->
                             <VerticalStackLayout Grid.Column="3" Spacing="8">
-                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#646368">
-                                    <Image Source="menu.png" HeightRequest="50" WidthRequest="50" HorizontalOptions="Center" VerticalOptions="Center"/>
-
+                                <Border WidthRequest="72" HeightRequest="72" StrokeThickness="0" StrokeShape="RoundRectangle 36" BackgroundColor="#646368"
+                                        SemanticProperties.Description="Exercise history and more exercises">
+                                    <Image Source="menu.png" HeightRequest="50" WidthRequest="50" />
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnMoreTapped" />
+                                        <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="ExerciseList" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="More" TextColor="white" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Label Text="More" TextColor="White" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
-
                         </Grid>
-                     </Grid>
-    </Border>
+                    </Grid>
+                </Border>
 
-    </VerticalStackLayout>
-    </ScrollView>
-
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
-
-
 </ContentPage>

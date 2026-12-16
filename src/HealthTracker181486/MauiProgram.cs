@@ -49,6 +49,7 @@ namespace HealthTracker181486
             builder.Services.AddTransient<ProfileFormViewModel>();
             builder.Services.AddTransient<Profile>();
             builder.Services.AddTransient<ProfileViewModel>();
+            builder.Services.AddTransient<DashboardViewModel>();
 
             return builder.Build();
         }
