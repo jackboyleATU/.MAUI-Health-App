@@ -1,176 +1,147 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:HealthTracker181486.Controls"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
              x:Class="HealthTracker181486.View.Trends"
-             xmlns:local="clr-namespace:HealthTracker181486.Controls"
+             x:DataType="vm:TrendsViewModel"
+             x:Name="Page"
              Title="Trends"
-             Shell.TitleColor="white"
-             Shell.ForegroundColor="white"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
              BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.Resources>
+        <!-- Shared look for selected / unselected segments -->
+        <Style x:Key="SegmentLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#8E8E93" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
-            
-            <!-- Time range selector-->
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
 
-                <Border x:Name="WeekTab" Style="{StaticResource RangeTab}" BackgroundColor="#3A3A3C">
-                    <Label x:Name="WeekLabel" Text="Week" TextColor="White" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="0" Tapped="OnRangeTapped" />
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border x:Name="MonthTab" Grid.Column="1" Style="{StaticResource RangeTab}" BackgroundColor="#01000000">
-                    <Label x:Name="MonthLabel" Text="Month" TextColor="#8E8E93" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="1" Tapped="OnRangeTapped" />
-                    </Border.GestureRecognizers>
-                </Border>
-
-                <Border x:Name="YearTab" Grid.Column="2" Style="{StaticResource RangeTab}" BackgroundColor="#01000000">
-                    <Label x:Name="YearLabel" Text="Year" TextColor="#8E8E93" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="2" Tapped="OnRangeTapped" />
-                    </Border.GestureRecognizers>
-                </Border>
-
+            <!-- Range tabs -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4" BindableLayout.ItemsSource="{Binding Ranges}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Segment">
+                        <Border Style="{StaticResource RangeTab}" BackgroundColor="#01000000"
+                                Grid.Column="{Binding Value, Converter={StaticResource EnumToInt}}"
+                                SemanticProperties.Description="{Binding Name, StringFormat='Show {0}'}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#3A3A3C" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Text="{Binding Name}" FontSize="18" Style="{StaticResource SegmentLabel}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="White" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BindingContext.SelectRangeCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
             </Grid>
 
-            <Label x:Name="PeriodLabel" Text="This week vs last week" TextColor="#B5B3B8" FontSize="14" HorizontalOptions="Center" />
-            
-            
-            <!-- Insights -->
-            <Border Style="{StaticResource Card}">
+            <Label Text="{Binding PeriodText}" TextColor="#B5B3B8" FontSize="14" HorizontalOptions="Center" />
+
+            <!-- Insight -->
+            <Border Style="{StaticResource Card}" SemanticProperties.Description="{Binding InsightText}">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
-                    <Border WidthRequest="52" HeightRequest="52" StrokeThickness="0" StrokeShape="RoundRectangle 26" BackgroundColor="#1E3A14" VerticalOptions="Center">
-                        <Label Text="▲" TextColor="LimeGreen" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border WidthRequest="52" HeightRequest="52" StrokeThickness="0" StrokeShape="RoundRectangle 26"
+                            BackgroundColor="#2A2A2C" VerticalOptions="Center">
+                        <Label Text="{Binding InsightArrow}" TextColor="{Binding InsightColor}" FontSize="22"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                        <Label Text="You're more active" TextColor="White" FontSize="20" FontAttributes="Bold" />
-                        <Label Text="You walked 12% more than the previous period. Nice Work!" TextColor="#B5B3B8" FontSize="14" />
+                        <Label Text="{Binding InsightTitle}" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="{Binding InsightText}" TextColor="#B5B3B8" FontSize="14" />
                     </VerticalStackLayout>
                 </Grid>
             </Border>
-            
-            <!-- Comparison Stats -->
-            <Label Text="Averages" Style="{StaticResource SectionTitle}" />
-            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
-                <Border Style="{StaticResource StatTile}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Steps" Style="{StaticResource StatName}" />
-                        <Label Text="5,840/day" Style="{StaticResource StatValue}" />
-                        <Label Text="▲ 12%" TextColor="LimeGreen" FontSize="14" />
-                    </VerticalStackLayout>
-                </Border>
 
-                <Border Grid.Column="1" Style="{StaticResource StatTile}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Calories" Style="{StaticResource StatName}" />
-                        <Label Text="480/day" Style="{StaticResource StatValue}" />
-                        <Label Text="▼ 12%" TextColor="#FF5C5C" FontSize="14" />
-                    </VerticalStackLayout>
-                </Border>
+            <!-- Averages: two per row on a phone, wrapping automatically -->
+            <Label Text="Averages" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+            <FlexLayout x:Name="StatsLayout" Wrap="Wrap" JustifyContent="SpaceBetween" BindableLayout.ItemsSource="{Binding Stats}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TrendStat">
+                        <Border Style="{StaticResource StatTile}" FlexLayout.Basis="48.5%" Margin="0,0,0,12"
+                                SemanticProperties.Description="{Binding Description}">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Name}" Style="{StaticResource StatName}" />
+                                <Label Text="{Binding ValueText}" Style="{StaticResource StatValue}" />
+                                <Label Text="{Binding ChangeText}" TextColor="{Binding ChangeColor}" FontSize="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
 
-                <Border Grid.Row="1" Style="{StaticResource StatTile}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Resting HR" Style="{StaticResource StatName}" />
-                        <Label Text="62 bpm" Style="{StaticResource StatValue}" />
-                        <Label Text="▼ 2%" TextColor="LimeGreen" FontSize="14" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Grid.Row="1" Style="{StaticResource StatTile}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Sleep" Style="{StaticResource StatName}" />
-                        <Label Text="7h 05m" Style="{StaticResource StatValue}" />
-                        <Label Text="▼ 6%" TextColor="#FF5C5C" FontSize="14" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource StatTile}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="Resting HR" Style="{StaticResource StatName}" />
-                        <Label Text="62 bpm" Style="{StaticResource StatValue}" />
-                        <Label Text="▼ 2%" TextColor="LimeGreen" FontSize="14" />
-                    </VerticalStackLayout>
-                </Border>
-            </Grid>
-            
-            <!-- Chart with stat switcher -->
-            <Border Style="{StaticResource Card}" HeightRequest="320">
+            <!-- Chart with metric pills -->
+            <Border Style="{StaticResource Card}" HeightRequest="340">
                 <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+                    <Label Text="{Binding ChartTitle}" TextColor="White" FontSize="20" />
 
-                    <Label x:Name="ChartTitle" Text="Steps" TextColor="White" FontSize="20" />
-
-                    <HorizontalStackLayout Grid.Row="1" Spacing="8">
-                        <Border x:Name="StepsPill" Style="{StaticResource MetricPill}" BackgroundColor="#3A3A3C">
-                            <Label x:Name="StepsPillLabel" Text="Steps" TextColor="White" FontSize="14" VerticalOptions="Center" />
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer CommandParameter="0" Tapped="OnMetricTapped" />
-                            </Border.GestureRecognizers>
-                        </Border>
-                        <Border x:Name="CaloriesPill" Style="{StaticResource MetricPill}" BackgroundColor="#01000000">
-                            <Label x:Name="CaloriesPillLabel" Text="Calories" TextColor="#8E8E93" FontSize="14" VerticalOptions="Center" />
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer CommandParameter="1" Tapped="OnMetricTapped" />
-                            </Border.GestureRecognizers>
-                        </Border>
-                        <Border x:Name="SleepPill" Style="{StaticResource MetricPill}" BackgroundColor="#01000000">
-                            <Label x:Name="SleepPillLabel" Text="Sleep" TextColor="#8E8E93" FontSize="14" VerticalOptions="Center" />
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer CommandParameter="2" Tapped="OnMetricTapped" />
-                            </Border.GestureRecognizers>
-                        </Border>
+                    <HorizontalStackLayout Grid.Row="1" Spacing="8" BindableLayout.ItemsSource="{Binding Metrics}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:Segment">
+                                <Border Style="{StaticResource MetricPill}" BackgroundColor="#01000000"
+                                        SemanticProperties.Description="{Binding Name, StringFormat='Chart {0}'}">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="#3A3A3C" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="{Binding Name}" FontSize="14" Style="{StaticResource SegmentLabel}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="TextColor" Value="White" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.SelectMetricCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
                     </HorizontalStackLayout>
 
-                    <GraphicsView x:Name="TrendChart" Grid.Row="2">
-                        <GraphicsView.Drawable>
-                            <local:TrendDrawable     />
-                        </GraphicsView.Drawable>
-                    </GraphicsView>
-
+                    <controls:LineChartView Grid.Row="2" Values="{Binding ChartValues}" Labels="{Binding ChartLabels}"
+                                            LineColor="{Binding ChartColor}" SemanticProperties.Description="{Binding ChartDescription}" />
                 </Grid>
             </Border>
-            
-            <!-- Personal Bests -->
-            <Label Text="Personal Bests" Style="{StaticResource SectionTitle}" />
+
+            <!-- Personal bests -->
+            <Label Text="Personal bests" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
             <Border Style="{StaticResource Card}" Padding="20,4">
-                <VerticalStackLayout>
-
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" HeightRequest="64">
-                        <Image Source="walking.png" WidthRequest="30" HeightRequest="30" />
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Most Steps in a Day" TextColor="White" FontSize="17" />
-                            <Label Text="2 Oct 2026" TextColor="#8E8E93" FontSize="13" />
-                        </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="14,203" TextColor="White" FontSize="17" VerticalOptions="Center"  FontAttributes="Bold"/>
-                        <BoxView Grid.ColumnSpan="3" HeightRequest="1" BackgroundColor="#3A3A3C" VerticalOptions="End" />
-                    </Grid>
-
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" HeightRequest="64">
-                        <Image Source="moon.png" WidthRequest="30" HeightRequest="30" />
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Longest Sleep" TextColor="White" FontSize="17" />
-                            <Label Text="11 Oct 2026" TextColor="#8E8E93" FontSize="13" />
-                        </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="9h 12m" TextColor="White" FontSize="17" VerticalOptions="Center"  FontAttributes="Bold"/>
-                        <BoxView Grid.ColumnSpan="3" HeightRequest="1" BackgroundColor="#3A3A3C" VerticalOptions="End" />
-                    </Grid>
-
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" HeightRequest="64">
-                        <Image Source="running.png" WidthRequest="30" HeightRequest="30" />
-                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Longest Run" TextColor="White" FontSize="17" />
-                            <Label Text="27 Sep 2026" TextColor="#8E8E93" FontSize="13" />
-                        </VerticalStackLayout>
-                        <Label Grid.Column="2" Text="8.4 km" TextColor="White" FontSize="17" VerticalOptions="Center"  FontAttributes="Bold"/>
-                    </Grid>
-
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Bests}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BestItem">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" HeightRequest="64">
+                                <Image Source="{Binding Icon}" WidthRequest="30" HeightRequest="30" />
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" TextColor="White" FontSize="17" />
+                                    <Label Text="{Binding DateText}" TextColor="#8E8E93" FontSize="13" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding ValueText}" TextColor="White" FontSize="17"
+                                       FontAttributes="Bold" VerticalOptions="Center" />
+                                <BoxView Grid.ColumnSpan="3" HeightRequest="1" Color="#3A3A3C" VerticalOptions="End" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </Border>
 
         </VerticalStackLayout>
     </ScrollView>
-    
 </ContentPage>

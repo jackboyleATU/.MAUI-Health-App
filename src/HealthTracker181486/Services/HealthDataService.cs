@@ -170,7 +170,7 @@ namespace HealthTracker181486.Services
             return (int)Math.Round(sorted.Take(sorted.Count / 10).Average());
         }
 
-        static double Average(List<DailySummary> days, HealthMetric metric)
+        public static double Average(IEnumerable<DailySummary> days, HealthMetric metric)
         {
             var values = days.Select(d => ValueOf(d, metric)).Where(v => metric != HealthMetric.HeartRate || v > 0).ToList();
             return values.Count == 0 ? 0 : values.Average();
