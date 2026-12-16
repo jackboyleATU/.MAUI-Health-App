@@ -1,5 +1,4 @@
-﻿using Bumptech.Glide.Load.Resource.Bitmap;
-using CommunityToolkit.Maui;
+﻿using CommunityToolkit.Maui;
 using HealthTracker181486.Data;
 using HealthTracker181486.Services;
 using HealthTracker181486.View;

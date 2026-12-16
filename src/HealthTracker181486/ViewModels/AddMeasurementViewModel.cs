@@ -1,5 +1,4 @@
-﻿using Android.Widget;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HealthTracker181486.Models;
 using HealthTracker181486.Services;
@@ -53,7 +52,7 @@ namespace HealthTracker181486.ViewModels
             var errors = MeasurementService.ValidateMeasurement(SelectedType, value, recorded, DateTime.Now);
             TypeError = errors.GetValueOrDefault("Type");
             ValueError = errors.GetValueOrDefault("Value");
-            TimeError = errors.GetValueOrDefault("Time");
+            TimeError = errors.GetValueOrDefault("RecordedAt");
             if (errors.Count > 0) return;
 
             IsBusy = true;
@@ -61,6 +60,10 @@ namespace HealthTracker181486.ViewModels
             {
                 await _measurements.AddMeasurementAsync(SelectedType!.Id, value!.Value, recorded);
                 await Shell.Current.GoToAsync("..");
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlertAsync("Save failed", ex.ToString(), "OK");   // temporary
             }
             finally
             {

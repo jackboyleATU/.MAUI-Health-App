@@ -37,9 +37,17 @@ namespace HealthTracker181486.ViewModels
         {
             if (query.TryGetValue("exercise", out var value) && value is string name)
             {
-                ExerciseName = Uri.UnescapeDateString(name);
+                ExerciseName = Uri.UnescapeDataString(name);
                 _type = await _exercise.GetExerciseTypeAsync(ExerciseName);
             }
+        }
+
+        [RelayCommand]
+        void StartPause()
+        {
+            if (_stopwatch.IsRunning) { _stopwatch.Stop(); _timer.Stop(); }
+            else { _stopwatch.Start(); _timer.Start(); HasStarted = true; }
+            IsRunning = _stopwatch.IsRunning;
         }
 
         [RelayCommand]

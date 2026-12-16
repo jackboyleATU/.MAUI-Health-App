@@ -5,6 +5,7 @@
              xmlns:services="clr-namespace:HealthTracker181486.Services"
              x:Class="HealthTracker181486.View.Measurements"
              x:DataType="vm:MeasurementsViewModel"
+             x:Name="Page"
              Title="Measurements"
              Shell.TitleColor="White"
              Shell.ForegroundColor="White"
@@ -43,7 +44,7 @@
                                     BorderColor="#FF5C5C" BorderWidth="1" CornerRadius="18"
                                     Padding="14,0" HeightRequest="36" MinimumHeightRequest="36"
                                     VerticalOptions="Center"
-                                    Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:MeasurementsViewModel}}, x:DataType=vm:MeasurementsViewModel}"
+                                    Command="{Binding BindingContext.DeleteCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
                                     CommandParameter="{Binding .}"
                                     SemanticProperties.Description="{Binding Type.Name, StringFormat='Delete this {0} reading'}" />
                         </Grid>

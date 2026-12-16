@@ -50,7 +50,6 @@
                         </Border.Triggers>
                         <Picker Title="Choose a measurement" TextColor="White" TitleColor="#6E6E73" FontSize="18"
                                 ItemsSource="{Binding Types}"
-                                ItemDisplayBinding="{Binding Name, x:DataType=models:MeasurementType}"
                                 SelectedItem="{Binding SelectedType}"
                                 SemanticProperties.Description="Measurement type" />
                     </Border>

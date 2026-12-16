@@ -17,5 +17,7 @@ namespace HealthTracker181486.Models
 
         public double MinValue { get; set; }
         public double MaxValue { get; set; }
+
+        public override string ToString() => Name;   // what a Picker shows for this item
     }
 }

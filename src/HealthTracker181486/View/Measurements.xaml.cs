@@ -16,6 +16,13 @@ public partial class Measurements : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.LoadCommand.ExecuteAsync(null);
+        try
+        {
+            await _viewModel.LoadCommand.ExecuteAsync(null);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Load failed", ex.ToString(), "OK");   // temporary
+        }
     }
 }

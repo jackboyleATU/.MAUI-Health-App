@@ -83,6 +83,9 @@
 	  <Compile Update="View\Goals.xaml.cs">
 	    <DependentUpon>Goals.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="View\LogWorkout.xaml.cs">
+	    <DependentUpon>LogWorkout.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="View\Trends.xaml.cs">
 	    <DependentUpon>Trends.xaml</DependentUpon>
 	  </Compile>
@@ -97,6 +100,9 @@
 	  <MauiXaml Update="View\AddExercise.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="View\AddMeasurement.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="View\EditProfile.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -106,7 +112,13 @@
 	  <MauiXaml Update="View\ExerciseList.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="View\Measurements.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="View\MetricDetailPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="View\LogWorkout.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="View\SetGoal.xaml">
