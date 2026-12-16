@@ -14,5 +14,8 @@ namespace HealthTracker181486.Models
         [Unique]
         public string Name { get; set; } = string.Empty;
         public string Unit { get; set; } = string.Empty;
+
+        public double MinValue { get; set; }
+        public double MaxValue { get; set; }
     }
 }

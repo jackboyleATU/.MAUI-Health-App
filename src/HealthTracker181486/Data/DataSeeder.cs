@@ -24,8 +24,8 @@ namespace HealthTracker181486.Data
 
             await db.InsertAllAsync(new[]
             {
-        new MeasurementType { Name = "Heart rate",   Unit = "bpm" },
-        new MeasurementType { Name = "Blood oxygen", Unit = "%" },
+        new MeasurementType { Name = "Heart rate",   Unit = "bpm", MinValue=40, MaxValue = 220 },
+        new MeasurementType { Name = "Blood oxygen", Unit = "%", MinValue=70, MaxValue = 100 },
     });
 
             await db.InsertAllAsync(new[]
@@ -36,6 +36,7 @@ namespace HealthTracker181486.Data
         new ExerciseType { Name = "Football", IconValue = "football.png", MetValue = 7.0, TracksDistance = false },
         new ExerciseType { Name = "Workout",  IconValue = "workout.png",  MetValue = 5.0, TracksDistance = false },
     });
+
         }
     }
 }
