@@ -25,7 +25,6 @@ public partial class EditProfile : ContentPage
         });
     }
 
-    // Android's hardware back button: returning true means "handled, do nothing"
     protected override bool OnBackButtonPressed() =>
         _viewModel.IsCreating || base.OnBackButtonPressed();
 }

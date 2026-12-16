@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             x:DataType="vm:ProfileViewModel"
              x:Class="HealthTracker181486.View.Profile"
              Title="Profile"
              Shell.TitleColor="white"
@@ -8,7 +10,7 @@
              BackgroundColor="{StaticResource Background}">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Edit" Clicked="OnEditClicked" />
+        <ToolbarItem Text="Edit" Command="{Binding EditCommand}" />
     </ContentPage.ToolbarItems>
 
     <ContentPage.Resources>
@@ -41,8 +43,8 @@
             <!-- Basic Info Section -->
             <VerticalStackLayout Spacing="6" Margin="0,8,0,8">
                 <Image Source="profilepic.png" WidthRequest="110" HeightRequest="110" HorizontalOptions="Center" />
-                <Label Text="John Smith" TextColor="white" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
-                <Label Text="john.smith@gmail.com" TextColor="#B5B3B8" FontSize="15" HorizontalOptions="Center" />
+                <Label Text="{Binding Name}" TextColor="white" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="{Binding Email}" TextColor="#B5B3B8" FontSize="15" HorizontalOptions="Center" />
             </VerticalStackLayout>
             
             <!-- Personal Details -->
@@ -51,25 +53,25 @@
                 <VerticalStackLayout>
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="60">
                         <Label Text="Date of Birth" Style="{StaticResource RowName}" />
-                        <Label Grid.Column="1" Text="19 Oct 2004" Style="{StaticResource RowValue}" />
+                        <Label Grid.Column="1" Text="{Binding DateOfBirthText}" Style="{StaticResource RowValue}" />
                         <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
                     </Grid>
                     
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="60">
                         <Label Text="Sex" Style="{StaticResource RowName}" />
-                        <Label Grid.Column="1" Text="Male" Style="{StaticResource RowValue}" />
+                        <Label Grid.Column="1" Text="{Binding SexText}" Style="{StaticResource RowValue}" />
                         <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
                     </Grid>
                     
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="60">
                         <Label Text="Height" Style="{StaticResource RowName}" />
-                        <Label Grid.Column="1" Text="180 cm" Style="{StaticResource RowValue}" />
+                        <Label Grid.Column="1" Text="{Binding HeightText}" Style="{StaticResource RowValue}" />
                         <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
                     </Grid>
                     
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="60">
                         <Label Text="Weight" Style="{StaticResource RowName}" />
-                        <Label Grid.Column="1" Text="75 kg" Style="{StaticResource RowValue}" />
+                        <Label Grid.Column="1" Text="{Binding WeightText}" Style="{StaticResource RowValue}" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
@@ -78,33 +80,23 @@
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
                 <Border StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="23.1" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding BmiText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
                         <Label Text="BMI" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="1" StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="4" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding WorkoutCountText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
                         <Label Text="Workouts" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="2" StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="12" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Day Streak" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
+                        <Label Text="{Binding AgeText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Age" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-            </Grid>
-            
-            <!-- Sign out button -->
-            <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource BackgroundLight}" Padding="20, 4">
-                <Grid HeightRequest="60">
-                    <Label Text="Sign Out" TextColor="White" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnSignOutTapped" />
-                    </Grid.GestureRecognizers>
-                </Grid>
-            </Border>
+            </Grid
 
         </VerticalStackLayout>
     </ScrollView>

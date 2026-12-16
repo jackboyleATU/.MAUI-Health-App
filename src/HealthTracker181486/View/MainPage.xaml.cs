@@ -1,15 +1,24 @@
-﻿using HealthTracker181486.View;
+﻿using HealthTracker181486.Services;
+using HealthTracker181486.View;
+
 
 namespace HealthTracker181486
 {
     public partial class MainPage : ContentPage
     {
+        readonly IProfileService _profile;
 
-        public MainPage()
+        public MainPage(IProfileService profile)
         {
             InitializeComponent();
+            _profile = profile;   
+        }
 
-            
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+            if (!await _profile.HasProfileAsync())
+                await Shell.Current.GoToAsync("CreateProfile");
         }
 
         private async void OnTileTapped(object? sender, TappedEventArgs e)
