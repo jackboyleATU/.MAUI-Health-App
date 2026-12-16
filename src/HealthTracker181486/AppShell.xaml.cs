@@ -16,12 +16,12 @@ namespace HealthTracker181486
             Routing.RegisterRoute("HeartRate", typeof(HeartRatePage));
             Routing.RegisterRoute("ExerciseList", typeof(ExerciseList));
             Routing.RegisterRoute("AddExercise", typeof(AddExercise));
-            Routing.RegisterRoute("ProfilePage", typeof(Profile));
             Routing.RegisterRoute("ExerciseActive", typeof(ExerciseActive));
             Routing.RegisterRoute("SetGoal", typeof(SetGoal));
             Routing.RegisterRoute("Goals", typeof(Goals));
             Routing.RegisterRoute("Settings", typeof(Settings));
             Routing.RegisterRoute("About", typeof(About));
+            Routing.RegisterRoute("CreateProfile", typeof(EditProfile));
 
         }
     }

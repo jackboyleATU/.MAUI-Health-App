@@ -35,7 +35,7 @@ namespace HealthTracker181486
 
         private async void OnProfileTapped(object? sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("ProfilePage");
+            await Shell.Current.GoToAsync("Profile");
         }
 
         private async void OnMenuTapped(object? sender, TappedEventArgs e)
