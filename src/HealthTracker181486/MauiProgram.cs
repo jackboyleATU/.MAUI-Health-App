@@ -52,6 +52,10 @@ namespace HealthTracker181486
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<MetricDetailPage>();
             builder.Services.AddTransient<MetricDetailViewModel>();
+            builder.Services.AddTransient<Goals>();
+            builder.Services.AddTransient<GoalsViewModel>();
+            builder.Services.AddTransient<SetGoal>();
+            builder.Services.AddTransient<SetGoalViewModel>();
 
             return builder.Build();
         }

@@ -40,10 +40,10 @@
                                 <Label Text="Daily Steps" TextColor="White" FontSize="18" />
                             </VerticalStackLayout>
                             <Grid VerticalOptions="End" HorizontalOptions="Center">
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#2A3318" StrokeThickness="8" />
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="LimeGreen" StrokeThickness="8"
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource FadedStepsColor}" StrokeThickness="8" />
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource StepsColor}" StrokeThickness="8"
                                          StrokeLineCap="Round" StrokeDashArray="{Binding StepsRing}" Rotation="-90" />
-                                <Image Source="walking.png" WidthRequest="50" HeightRequest="50" />
+                                <Image Source="greenwalking.png" WidthRequest="50" HeightRequest="50" />
                             </Grid>
                         </Grid>
                         <Border.GestureRecognizers>
@@ -59,10 +59,10 @@
                                 <Label Text="Daily Calories" TextColor="White" FontSize="18" />
                             </VerticalStackLayout>
                             <Grid VerticalOptions="End" HorizontalOptions="Center">
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#470000" StrokeThickness="8" />
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="#D10000" StrokeThickness="8"
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource FadedCaloriesColor}" StrokeThickness="8" />
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource CaloriesColor}" StrokeThickness="8"
                                          StrokeLineCap="Round" StrokeDashArray="{Binding CaloriesRing}" Rotation="-90" />
-                                <Image Source="fire.png" WidthRequest="50" HeightRequest="50" />
+                                <Image Source="bluefire.png" WidthRequest="50" HeightRequest="50" />
                             </Grid>
                         </Grid>
                         <Border.GestureRecognizers>

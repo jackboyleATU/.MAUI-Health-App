@@ -78,9 +78,9 @@ namespace HealthTracker181486.ViewModels
             SleepDescription = $"Last night's sleep: {SleepHoursText} hours {SleepMinutesText} minutes";
         }
 
-        public static DoubleCollection RingDash(double fraction)
+        public static DoubleCollection RingDash(double fraction, double diameter = RingDiameter, double thickness = RingThickness)
         {
-            double circumference = Math.PI * (RingDiameter - RingThickness) / RingThickness;
+            double circumference = Math.PI * (diameter - thickness) / thickness;
             double dash = Math.Max(0.01, fraction * circumference - 1);
             return new DoubleCollection { dash, circumference + 10 };
         }

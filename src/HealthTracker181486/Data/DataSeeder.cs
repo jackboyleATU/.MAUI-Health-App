@@ -26,6 +26,7 @@ namespace HealthTracker181486.Data
             {
         new MeasurementType { Name = "Heart rate",   Unit = "bpm", MinValue=40, MaxValue = 220 },
         new MeasurementType { Name = "Blood oxygen", Unit = "%", MinValue=70, MaxValue = 100 },
+        new MeasurementType { Name = "Weight", Unit = "kg", MinValue = 20, MaxValue = 300 }
     });
 
             await db.InsertAllAsync(new[]
@@ -34,7 +35,7 @@ namespace HealthTracker181486.Data
         new ExerciseType { Name = "Running",  IconValue = "running.png",  MetValue = 9.8, TracksDistance = true },
         new ExerciseType { Name = "Cycling",  IconValue = "bike.png",     MetValue = 7.5, TracksDistance = true },
         new ExerciseType { Name = "Football", IconValue = "football.png", MetValue = 7.0, TracksDistance = false },
-        new ExerciseType { Name = "Workout",  IconValue = "workout.png",  MetValue = 5.0, TracksDistance = false },
+        new ExerciseType { Name = "Workout",  IconValue = "workout.png",  MetValue = 5.0, TracksDistance = false }
     });
 
         }
