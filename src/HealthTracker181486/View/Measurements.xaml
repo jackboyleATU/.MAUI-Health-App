@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:services="clr-namespace:HealthTracker181486.Services"
+             x:Class="HealthTracker181486.View.Measurements"
+             x:DataType="vm:MeasurementsViewModel"
+             Title="Measurements"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="plus.png" Text="Add measurement" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*" Padding="16,8,16,0">
+        <Grid ColumnDefinitions="*,Auto" Margin="4,0,0,8">
+            <Label Text="Include wearable readings" TextColor="White" FontSize="16" VerticalOptions="Center" />
+            <Switch Grid.Column="1" IsToggled="{Binding IncludeWearable}" OnColor="#4F9249"
+                    SemanticProperties.Description="Include wearable readings" />
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="services:MeasurementHistoryItem">
+                    <Border Style="{StaticResource Card}" Padding="16,12">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{Binding Type.Name}" TextColor="White" FontSize="18" />
+                                <Label Text="{Binding DateText}" TextColor="#B5B3B8" FontSize="14" />
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="1" Text="{Binding ValueText}" TextColor="White" FontSize="22"
+                                   FontAttributes="Bold" VerticalOptions="Center" />
+
+                            <Button Grid.Column="2" Text="Delete" FontSize="14"
+                                    TextColor="#FF5C5C" BackgroundColor="Transparent"
+                                    BorderColor="#FF5C5C" BorderWidth="1" CornerRadius="18"
+                                    Padding="14,0" HeightRequest="36" MinimumHeightRequest="36"
+                                    VerticalOptions="Center"
+                                    Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:MeasurementsViewModel}}, x:DataType=vm:MeasurementsViewModel}"
+                                    CommandParameter="{Binding .}"
+                                    SemanticProperties.Description="{Binding Type.Name, StringFormat='Delete this {0} reading'}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="No readings yet. Tap + to add one." TextColor="#B5B3B8" FontSize="16"
+                       HorizontalTextAlignment="Center" Margin="24" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

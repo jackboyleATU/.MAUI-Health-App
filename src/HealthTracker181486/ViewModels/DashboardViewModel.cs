@@ -94,8 +94,8 @@ namespace HealthTracker181486.ViewModels
         [RelayCommand]
         async Task ShowMenuAsync()
         {
-            string choice = await Shell.Current.DisplayActionSheetAsync("Menu", "Cancel", null, "Settings", "About");
-            if (choice is "Settings" or "About")
+            string choice = await Shell.Current.DisplayActionSheetAsync("Menu", "Cancel", null, "Measurements", "Settings", "About");
+            if (choice is "Measurements" or "Settings" or "About")
                 await Shell.Current.GoToAsync(choice);
         }
     }

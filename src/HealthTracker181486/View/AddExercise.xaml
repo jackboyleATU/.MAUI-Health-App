@@ -1,63 +1,47 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:models="clr-namespace:HealthTracker181486.Models"
              x:Class="HealthTracker181486.View.AddExercise"
-             Title="Start Exercise"
-             Shell.TitleColor="white"
-             Shell.ForegroundColor="white"
+             x:DataType="vm:AddExerciseViewModel"
+             Title="Start exercise"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
              BackgroundColor="{StaticResource Background}">
 
     <ScrollView>
-        <Border StrokeThickness="0" StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource BackgroundLight}" Padding="8,4">
-            <VerticalStackLayout>
+        <VerticalStackLayout Padding="16" Spacing="16">
 
-                <Grid ColumnDefinitions="72,*" HeightRequest="76">
-                    <Image Source="walking.png" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Walking" TextColor="White" FontSize="22" VerticalOptions="Center"/>
-                    <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0" VerticalOptions="End"/>
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="Walking" Tapped="OnExerciseTapped"/>
-                    </Grid.GestureRecognizers>
-                </Grid>
+            <!-- One row per exercise type in the database -->
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 28"
+                    BackgroundColor="{StaticResource BackgroundLight}" Padding="8,4">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Types}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:ExerciseType">
+                            <Grid ColumnDefinitions="72,*" HeightRequest="76"
+                                  SemanticProperties.Description="{Binding Name, StringFormat='Start {0}'}">
+                                <Image Source="{Binding IconValue}" WidthRequest="40" HeightRequest="40"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Name}" TextColor="White" FontSize="22"
+                                       VerticalOptions="Center" />
+                                <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0"
+                                         VerticalOptions="End" />
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding StartCommand, Source={RelativeSource AncestorType={x:Type vm:AddExerciseViewModel}}, x:DataType=vm:AddExerciseViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
 
-                <Grid ColumnDefinitions="72,*" HeightRequest="76">
-                    <Image Source="running.png" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Running" TextColor="White" FontSize="22" VerticalOptions="Center"/>
-                    <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0" VerticalOptions="End"/>
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="Running" Tapped="OnExerciseTapped"/>
-                    </Grid.GestureRecognizers>
-                </Grid>
+            <Button Text="Log a past workout" Command="{Binding LogPastCommand}"
+                    HeightRequest="56" CornerRadius="28" FontSize="18"
+                    BackgroundColor="#3A3A3C" TextColor="White" />
 
-                <Grid ColumnDefinitions="72,*" HeightRequest="76">
-                    <Image Source="bike.png" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Cycling" TextColor="White" FontSize="22" VerticalOptions="Center"/>
-                    <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0" VerticalOptions="End"/>
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="Cycling" Tapped="OnExerciseTapped"/>
-                    </Grid.GestureRecognizers>
-                </Grid>
-
-                <Grid ColumnDefinitions="72,*" HeightRequest="76">
-                    <Image Source="football.png" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Football" TextColor="White" FontSize="22" VerticalOptions="Center"/>
-                    <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0" VerticalOptions="End"/>
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="Football" Tapped="OnExerciseTapped"/>
-                    </Grid.GestureRecognizers>
-                </Grid>
-
-                <Grid ColumnDefinitions="72,*" HeightRequest="76">
-                    <Image Source="workout.png" WidthRequest="40" HeightRequest="40" HorizontalOptions="Center" VerticalOptions="Center"/>
-                    <Label Grid.Column="1" Text="Workout" TextColor="White" FontSize="22" VerticalOptions="Center"/>
-                    <BoxView Grid.Column="1" HeightRequest="1" Color="#3A3A3A" Margin="0,0,16,0" VerticalOptions="End"/>
-                    <Grid.GestureRecognizers>
-                        <TapGestureRecognizer CommandParameter="Workout" Tapped="OnExerciseTapped"/>
-                    </Grid.GestureRecognizers>
-                </Grid>
-
-            </VerticalStackLayout>
-        </Border>
+        </VerticalStackLayout>
     </ScrollView>
-    
 </ContentPage>

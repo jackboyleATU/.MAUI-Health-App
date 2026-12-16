@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Maui;
+﻿using Bumptech.Glide.Load.Resource.Bitmap;
+using CommunityToolkit.Maui;
 using HealthTracker181486.Data;
 using HealthTracker181486.Services;
 using HealthTracker181486.View;
@@ -56,6 +57,18 @@ namespace HealthTracker181486
             builder.Services.AddTransient<GoalsViewModel>();
             builder.Services.AddTransient<SetGoal>();
             builder.Services.AddTransient<SetGoalViewModel>();
+            builder.Services.AddTransient<ExerciseList>();
+            builder.Services.AddTransient<ExerciseHistoryViewModel>();
+            builder.Services.AddTransient<AddExercise>();
+            builder.Services.AddTransient<AddExerciseViewModel>();
+            builder.Services.AddTransient<ExerciseActive>();
+            builder.Services.AddTransient<ExerciseActiveViewModel>();
+            builder.Services.AddTransient<LogWorkout>();
+            builder.Services.AddTransient<LogWorkoutViewModel>();
+            builder.Services.AddTransient<Measurements>();
+            builder.Services.AddTransient<MeasurementsViewModel>();
+            builder.Services.AddTransient<AddMeasurement>();
+            builder.Services.AddTransient<AddMeasurementViewModel>();
 
             return builder.Build();
         }

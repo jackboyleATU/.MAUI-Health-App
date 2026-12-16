@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:models="clr-namespace:HealthTracker181486.Models"
+             x:Class="HealthTracker181486.View.AddMeasurement"
+             x:DataType="vm:AddMeasurementViewModel"
+             Title="Add measurement"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.Resources>
+        <toolkit:IsStringNotNullOrEmptyConverter x:Key="HasText" />
+        <toolkit:InvertedBoolConverter x:Key="Not" />
+
+        <Style x:Key="FieldBox" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Stroke" Value="#3A3A3C" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="BackgroundColor" Value="#2A2A2C" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="HeightRequest" Value="52" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="4,16,0,4" />
+        </Style>
+        <Style x:Key="ErrorLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#FF5C5C" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="4,4,0,0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+
+                    <!-- Measurement type -->
+                    <Label Text="Measurement" Style="{StaticResource FieldLabel}" Margin="4,0,0,4" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding TypeError, Converter={StaticResource HasText}}" Value="True">
+                                <Setter Property="Stroke" Value="#FF5C5C" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Picker Title="Choose a measurement" TextColor="White" TitleColor="#6E6E73" FontSize="18"
+                                ItemsSource="{Binding Types}"
+                                ItemDisplayBinding="{Binding Name, x:DataType=models:MeasurementType}"
+                                SelectedItem="{Binding SelectedType}"
+                                SemanticProperties.Description="Measurement type" />
+                    </Border>
+                    <Label Text="{Binding TypeError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding TypeError, Converter={StaticResource HasText}}" />
+
+                    <!-- Value, with the unit beside it -->
+                    <Label Text="Value" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding ValueError, Converter={StaticResource HasText}}" Value="True">
+                                <Setter Property="Stroke" Value="#FF5C5C" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry Text="{Binding ValueText}" Keyboard="Numeric" Placeholder="Enter a value"
+                                   TextColor="White" PlaceholderColor="#6E6E73" FontSize="18" VerticalOptions="Center"
+                                   SemanticProperties.Description="Value"
+                                   SemanticProperties.Hint="{Binding HintText}" />
+                            <Label Grid.Column="1" Text="{Binding UnitText}" TextColor="#B5B3B8" FontSize="16"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding ValueError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding ValueError, Converter={StaticResource HasText}}" />
+                    <Label Text="{Binding HintText}" TextColor="#8E8E93" FontSize="13" Margin="4,8,0,0" />
+
+                    <!-- When it was taken -->
+                    <Label Text="Recorded" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Style="{StaticResource FieldBox}">
+                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="White" FontSize="18"
+                                        SemanticProperties.Description="Date recorded" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource FieldBox}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding TimeError, Converter={StaticResource HasText}}" Value="True">
+                                    <Setter Property="Stroke" Value="#FF5C5C" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <TimePicker Time="{Binding Time}" TextColor="White" FontSize="18"
+                                        SemanticProperties.Description="Time recorded" />
+                        </Border>
+                    </Grid>
+                    <Label Text="{Binding TimeError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding TimeError, Converter={StaticResource HasText}}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Save measurement" HeightRequest="56" CornerRadius="28" FontSize="18"
+                    BackgroundColor="#4F9249" TextColor="White"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" />
+            <Button Text="Cancel" HeightRequest="56" CornerRadius="28" FontSize="18"
+                    BackgroundColor="#3A3A3C" TextColor="White"
+                    Command="{Binding CancelCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

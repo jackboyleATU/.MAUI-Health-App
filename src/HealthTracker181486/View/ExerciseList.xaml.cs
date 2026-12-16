@@ -1,15 +1,21 @@
+using HealthTracker181486.ViewModels;
+
 namespace HealthTracker181486.View;
 
 public partial class ExerciseList : ContentPage
 {
-	public ExerciseList()
-	{
-		InitializeComponent();
-		
+    readonly ExerciseHistoryViewModel _viewModel;
+
+    public ExerciseList(ExerciseHistoryViewModel viewModel)
+    {
+        InitializeComponent();
+        BindingContext = _viewModel = viewModel;
     }
 
-	private async void OnAddClicked(object? sender, EventArgs e)
+    // Reloads every time the page appears, so a newly saved workout shows at the top
+    protected override async void OnAppearing()
     {
-        await Shell.Current.GoToAsync("AddExercise");
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:models="clr-namespace:HealthTracker181486.Models"
+             x:Class="HealthTracker181486.View.LogWorkout"
+             x:DataType="vm:LogWorkoutViewModel"
+             Title="Log a workout"
+             Shell.TitleColor="White"
+             Shell.ForegroundColor="White"
+             BackgroundColor="{StaticResource Background}">
+
+    <ContentPage.Resources>
+        <toolkit:IsStringNotNullOrEmptyConverter x:Key="HasText" />
+        <toolkit:InvertedBoolConverter x:Key="Not" />
+
+        <Style x:Key="FieldBox" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Stroke" Value="#3A3A3C" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="BackgroundColor" Value="#2A2A2C" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="HeightRequest" Value="52" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="4,16,0,4" />
+        </Style>
+        <Style x:Key="ErrorLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#FF5C5C" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="4,4,0,0" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout>
+
+                    <Label Text="Exercise" Style="{StaticResource FieldLabel}" Margin="4,0,0,4" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Picker Title="Choose an exercise" TextColor="White" TitleColor="#6E6E73" FontSize="18"
+                                ItemsSource="{Binding Types}" ItemDisplayBinding="{Binding Name, x:DataType=models:ExerciseType}"
+                                SelectedItem="{Binding SelectedType}" SemanticProperties.Description="Exercise" />
+                    </Border>
+                    <Label Text="{Binding TypeError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding TypeError, Converter={StaticResource HasText}}" />
+
+                    <Label Text="Started" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Style="{StaticResource FieldBox}">
+                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="White" FontSize="18"
+                                        SemanticProperties.Description="Start date" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource FieldBox}">
+                            <TimePicker Time="{Binding Time}" TextColor="White" FontSize="18"
+                                        SemanticProperties.Description="Start time" />
+                        </Border>
+                    </Grid>
+                    <Label Text="{Binding StartError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding StartError, Converter={StaticResource HasText}}" />
+
+                    <Label Text="Duration (minutes)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding DurationError, Converter={StaticResource HasText}}" Value="True">
+                                <Setter Property="Stroke" Value="#FF5C5C" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Entry Text="{Binding DurationText}" Keyboard="Numeric" TextColor="White" FontSize="18"
+                               SemanticProperties.Description="Duration in minutes" />
+                    </Border>
+                    <Label Text="{Binding DurationError}" Style="{StaticResource ErrorLabel}"
+                           IsVisible="{Binding DurationError, Converter={StaticResource HasText}}" />
+
+                    <VerticalStackLayout IsVisible="{Binding ShowDistance}">
+                        <Label Text="Distance (km, optional)" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource FieldBox}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding DistanceError, Converter={StaticResource HasText}}" Value="True">
+                                    <Setter Property="Stroke" Value="#FF5C5C" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Entry Text="{Binding DistanceText}" Keyboard="Numeric" TextColor="White" FontSize="18"
+                                   SemanticProperties.Description="Distance in kilometres" />
+                        </Border>
+                        <Label Text="{Binding DistanceError}" Style="{StaticResource ErrorLabel}"
+                               IsVisible="{Binding DistanceError, Converter={StaticResource HasText}}" />
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding EstimateText}" TextColor="White" FontSize="18" FontAttributes="Bold" Margin="4,20,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Save workout" HeightRequest="56" CornerRadius="28" FontSize="18" BackgroundColor="#4F9249" TextColor="White"
+                    Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" />
+            <Button Text="Cancel" HeightRequest="56" CornerRadius="28" FontSize="18" BackgroundColor="#3A3A3C" TextColor="White"
+                    Command="{Binding CancelCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

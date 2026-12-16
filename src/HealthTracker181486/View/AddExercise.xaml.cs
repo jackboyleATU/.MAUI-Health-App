@@ -1,19 +1,20 @@
+using HealthTracker181486.ViewModels;
+
 namespace HealthTracker181486.View;
 
 public partial class AddExercise : ContentPage
 {
-	public AddExercise()
-	{
-		InitializeComponent();
+    readonly AddExerciseViewModel _viewModel;
 
-        
+    public AddExercise(AddExerciseViewModel viewModel)
+    {
+        InitializeComponent();
+        BindingContext = _viewModel = viewModel;
     }
 
-    private async void OnExerciseTapped(object sender, TappedEventArgs e)
+    protected override async void OnAppearing()
     {
-        if(e.Parameter is string name)
-        {
-            await Shell.Current.GoToAsync($"ExerciseActive?exercise={Uri.EscapeDataString(name)}");
-        }
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
 }

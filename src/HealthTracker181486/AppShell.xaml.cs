@@ -19,6 +19,9 @@ namespace HealthTracker181486
             Routing.RegisterRoute("Settings", typeof(Settings));
             Routing.RegisterRoute("About", typeof(About));
             Routing.RegisterRoute("CreateProfile", typeof(EditProfile));
+            Routing.RegisterRoute("LogWorkout", typeof(LogWorkout));
+            Routing.RegisterRoute("Measurements", typeof(Measurements));
+            Routing.RegisterRoute("AddMeasurement", typeof(AddMeasurement));
 
         }
     }
