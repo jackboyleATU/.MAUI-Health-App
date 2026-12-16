@@ -96,7 +96,7 @@ namespace HealthTracker181486.Services
             return errors;
         }
 
-        async Task AddToActivityAsync(int userId, DateTime, DateTime startLocal, TimeSpan duration, int calories, double distanceKm)
+        async Task AddToActivityAsync(int userId, DateTime startLocal, TimeSpan duration, int calories, double distanceKm)
         {
             var end = startLocal + duration;
             var slot = startLocal.Date.AddMinutes(Math.Floor(startLocal.TimeOfDay.TotalMinutes / 30) * 30);

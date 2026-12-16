@@ -36,8 +36,11 @@ namespace HealthTracker181486
             builder.Services.AddSingleton<IPreferences>(Preferences.Default);
             builder.Services.AddSingleton<ISettingsService, SettingsService>();
             builder.Services.AddSingleton<IProfileService, ProfileService>();
-
             builder.Services.AddSingleton<IHealthDataService, HealthDataService>();
+            builder.Services.AddSingleton<IGoalService, GoalService>();
+            builder.Services.AddSingleton<IExerciseService, ExerciseService>();
+            builder.Services.AddSingleton<IMeasurementService, MeasurementService>();
+
 
             return builder.Build();
         }
