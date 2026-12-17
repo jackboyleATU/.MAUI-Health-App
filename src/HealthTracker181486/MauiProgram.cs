@@ -42,6 +42,7 @@ namespace HealthTracker181486
             builder.Services.AddSingleton<IGoalService, GoalService>();
             builder.Services.AddSingleton<IExerciseService, ExerciseService>();
             builder.Services.AddSingleton<IMeasurementService, MeasurementService>();
+            builder.Services.AddSingleton<IExportService, ExportService>();
 
 
             builder.Services.AddTransient<MainPage>();

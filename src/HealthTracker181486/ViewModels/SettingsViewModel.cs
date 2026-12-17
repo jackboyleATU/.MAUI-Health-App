@@ -46,7 +46,7 @@ namespace HealthTracker181486.ViewModels
             IsBusy = true;
             try
             {
-                string path = await _export.ExportAsync();
+                string path = await _export.ExportCsvAsync();
                 await Share.Default.RequestAsync(new ShareFileRequest
                 {
                     Title = "HealthTrack data",

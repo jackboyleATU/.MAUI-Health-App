@@ -24,5 +24,11 @@ namespace HealthTracker181486
             Routing.RegisterRoute("AddMeasurement", typeof(AddMeasurement));
 
         }
+
+        protected override void OnNavigated(ShellNavigatedEventArgs args)
+        {
+            base.OnNavigated(args);
+            App.UpdateStatusBar();
+        }
     }
 }

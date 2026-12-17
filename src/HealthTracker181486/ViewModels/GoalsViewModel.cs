@@ -53,8 +53,8 @@ namespace HealthTracker181486.ViewModels
 
         static string IconFor(string name) => name switch
         {
-            "Steps" => "walking.png",
-            "Calories" => "fire.png",
+            "Steps" => "greenwalking.png",
+            "Calories" => "bluefire.png",
             _ => "moon.png"
         };
 

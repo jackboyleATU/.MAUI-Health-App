@@ -6,11 +6,11 @@
     xmlns:local="clr-namespace:HealthTracker181486"
     xmlns:view="clr-namespace:HealthTracker181486.View"
     Title="HealthTracker181486"
-    Shell.BackgroundColor="{StaticResource Background}"
-    Shell.TabBarBackgroundColor="{StaticResource BackgroundLight}"
-    Shell.TabBarForegroundColor="white"
-    Shell.TabBarTitleColor="white"
-    Shell.TabBarUnselectedColor="LightGray">
+    Shell.BackgroundColor="{DynamicResource Background}"
+    Shell.TabBarBackgroundColor="{DynamicResource BackgroundLight}"
+    Shell.TabBarForegroundColor="{DynamicResource TextPrimary}"
+    Shell.TabBarTitleColor="{DynamicResource TextPrimary}"
+    Shell.TabBarUnselectedColor="{DynamicResource TextMuted}">
     
     
 

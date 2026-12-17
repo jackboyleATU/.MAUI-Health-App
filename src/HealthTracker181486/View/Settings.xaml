@@ -2,12 +2,13 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HealthTracker181486.View.Settings"
              x:DataType="vm:SettingsViewModel"
              Title="Settings"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <Grid>
         <ScrollView>
@@ -52,7 +53,11 @@
                         <Grid ColumnDefinitions="*,Auto" HeightRequest="64"
                               SemanticProperties.Description="Export your data as a CSV file">
                             <Label Text="Export data (CSV)" Style="{StaticResource RowLabel}" />
-                            <Image Grid.Column="1" Source="chevronright.png" WidthRequest="20" HeightRequest="20" />
+                            <Image Grid.Column="1" Source="chevronright.png" WidthRequest="20" HeightRequest="20">
+                                <Image.Behaviors>
+                                    <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=#1C1C1E, Dark=#FFFFFF}" />
+                                </Image.Behaviors>
+                            </Image>
                             <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
                             <Grid.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding ExportCommand}" />
@@ -74,3 +79,8 @@
 
         <!-- Shown while the CSV file is being written -->
         <Grid IsVisible="{Binding IsBusy}" BackgroundColor="#99000000">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+    </Grid>
+</ContentPage>

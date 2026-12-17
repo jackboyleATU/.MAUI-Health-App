@@ -2,20 +2,21 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HealthTracker181486.MainPage"
              x:DataType="vm:DashboardViewModel">
 
-    <Grid BackgroundColor="{StaticResource Background}">
+    <Grid BackgroundColor="{DynamicResource Background}">
         <ScrollView>
             <VerticalStackLayout Padding="16" Spacing="12">
 
                 <!-- Title, profile, menu -->
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" Margin="8,8,8,4">
-                    <Label Text="HealthTrack" TextColor="White" FontSize="32" FontAttributes="Bold" VerticalOptions="Center"
+                    <Label Text="HealthTrack" TextColor="{DynamicResource TextPrimary}" FontSize="32" FontAttributes="Bold" VerticalOptions="Center"
                            SemanticProperties.HeadingLevel="Level1" />
                     <Border Grid.Column="1" WidthRequest="48" HeightRequest="48" StrokeThickness="0" StrokeShape="RoundRectangle 24"
                             BackgroundColor="#8FD3A8" SemanticProperties.Description="Open your profile">
-                        <Label Text="{Binding Initial}" TextColor="White" FontSize="20" FontAttributes="Bold"
+                        <Label Text="{Binding Initial}" TextColor="{DynamicResource TextPrimary}" FontSize="20" FontAttributes="Bold"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="Profile" />
@@ -23,7 +24,11 @@
                     </Border>
                     <Border Grid.Column="2" WidthRequest="48" HeightRequest="48" StrokeThickness="0" BackgroundColor="Transparent"
                             SemanticProperties.Description="Menu">
-                        <Image Source="threedots.png" WidthRequest="28" HeightRequest="28" />
+                        <Image Source="threedots.png" WidthRequest="28" HeightRequest="28">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=#1C1C1E, Dark=#FFFFFF}" />
+                            </Image.Behaviors>
+                        </Image>
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ShowMenuCommand}" />
                         </Border.GestureRecognizers>
@@ -33,14 +38,14 @@
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
 
                     <!-- Steps -->
-                    <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                    <Border Style="{StaticResource Tile}" BackgroundColor="{DynamicResource BackgroundLight}"
                             SemanticProperties.Description="{Binding StepsDescription}">
                         <Grid>
                             <VerticalStackLayout>
-                                <Label Text="Daily Steps" TextColor="White" FontSize="18" />
+                                <Label Text="Daily Steps" TextColor="{DynamicResource TextPrimary}" FontSize="18" />
                             </VerticalStackLayout>
                             <Grid VerticalOptions="End" HorizontalOptions="Center">
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource FadedStepsColor}" StrokeThickness="8" />
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{DynamicResource FadedStepsColor}" StrokeThickness="8" />
                                 <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource StepsColor}" StrokeThickness="8"
                                          StrokeLineCap="Round" StrokeDashArray="{Binding StepsRing}" Rotation="-90" />
                                 <Image Source="greenwalking.png" WidthRequest="50" HeightRequest="50" />
@@ -52,14 +57,14 @@
                     </Border>
 
                     <!-- Calories -->
-                    <Border Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                    <Border Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{DynamicResource BackgroundLight}"
                             SemanticProperties.Description="{Binding CaloriesDescription}">
                         <Grid>
                             <VerticalStackLayout>
-                                <Label Text="Daily Calories" TextColor="White" FontSize="18" />
+                                <Label Text="Daily Calories" TextColor="{DynamicResource TextPrimary}" FontSize="18" />
                             </VerticalStackLayout>
                             <Grid VerticalOptions="End" HorizontalOptions="Center">
-                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource FadedCaloriesColor}" StrokeThickness="8" />
+                                <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{DynamicResource FadedCaloriesColor}" StrokeThickness="8" />
                                 <Ellipse WidthRequest="90" HeightRequest="90" Stroke="{StaticResource CaloriesColor}" StrokeThickness="8"
                                          StrokeLineCap="Round" StrokeDashArray="{Binding CaloriesRing}" Rotation="-90" />
                                 <Image Source="bluefire.png" WidthRequest="50" HeightRequest="50" />
@@ -71,13 +76,13 @@
                     </Border>
 
                     <!-- Heart rate -->
-                    <Border Grid.Row="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                    <Border Grid.Row="1" Style="{StaticResource Tile}" BackgroundColor="{DynamicResource BackgroundLight}"
                             SemanticProperties.Description="{Binding HeartRateDescription}">
                         <Grid>
-                            <Label Text="Heart Rate" TextColor="White" FontSize="18" />
+                            <Label Text="Heart Rate" TextColor="{DynamicResource TextPrimary}" FontSize="18" />
                             <Grid VerticalOptions="Center" HorizontalOptions="Center" Margin="0,20,0,0">
                                 <Image Source="heart.png" WidthRequest="100" HeightRequest="100" />
-                                <Label Text="{Binding HeartRateText}" TextColor="White" FontSize="36"
+                                <Label Text="{Binding HeartRateText}" TextColor="{DynamicResource TextPrimary}" FontSize="36"
                                        VerticalOptions="Center" HorizontalOptions="Center" />
                             </Grid>
                         </Grid>
@@ -87,14 +92,14 @@
                     </Border>
 
                     <!-- Sleep -->
-                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}"
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="{DynamicResource BackgroundLight}"
                             SemanticProperties.Description="{Binding SleepDescription}">
                         <Grid RowDefinitions="Auto,*">
-                            <Label Text="Sleep" TextColor="White" FontSize="18" />
+                            <Label Text="Sleep" TextColor="{DynamicResource TextPrimary}" FontSize="18" />
                             <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="8" VerticalOptions="Center">
                                 <Image Source="moon.png" WidthRequest="56" HeightRequest="56" />
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                                    <Label TextColor="White">
+                                    <Label TextColor="{DynamicResource TextPrimary}">
                                         <Label.FormattedText>
                                             <FormattedString>
                                                 <Span Text="{Binding SleepHoursText}" FontSize="30" FontAttributes="Bold" />
@@ -102,7 +107,7 @@
                                             </FormattedString>
                                         </Label.FormattedText>
                                     </Label>
-                                    <Label TextColor="White">
+                                    <Label TextColor="{DynamicResource TextPrimary}">
                                         <Label.FormattedText>
                                             <FormattedString>
                                                 <Span Text="{Binding SleepMinutesText}" FontSize="25" FontAttributes="Bold" />
@@ -120,9 +125,9 @@
                 </Grid>
 
                 <!-- Exercise -->
-                <Border Style="{StaticResource Tile}" BackgroundColor="{StaticResource BackgroundLight}" HeightRequest="200">
+                <Border Style="{StaticResource Tile}" BackgroundColor="{DynamicResource BackgroundLight}" HeightRequest="200">
                     <Grid RowDefinitions="Auto,*" RowSpacing="8">
-                        <Label Text="Exercise" TextColor="White" FontSize="18" SemanticProperties.Description="Exercise history">
+                        <Label Text="Exercise" TextColor="{DynamicResource TextPrimary}" FontSize="18" SemanticProperties.Description="Exercise history">
                             <Label.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="ExerciseList" />
                             </Label.GestureRecognizers>
@@ -137,7 +142,7 @@
                                         <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Walking" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Walking" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                <Label Text="Walking" TextColor="{DynamicResource TextPrimary}" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Grid.Column="1" Spacing="8">
@@ -148,7 +153,7 @@
                                         <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Running" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Running" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                <Label Text="Running" TextColor="{DynamicResource TextPrimary}" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Grid.Column="2" Spacing="8">
@@ -159,7 +164,7 @@
                                         <TapGestureRecognizer Command="{Binding StartExerciseCommand}" CommandParameter="Cycling" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="Cycling" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                <Label Text="Cycling" TextColor="{DynamicResource TextPrimary}" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
 
                             <VerticalStackLayout Grid.Column="3" Spacing="8">
@@ -170,7 +175,7 @@
                                         <TapGestureRecognizer Command="{Binding OpenCommand}" CommandParameter="ExerciseList" />
                                     </Border.GestureRecognizers>
                                 </Border>
-                                <Label Text="More" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                <Label Text="More" TextColor="{DynamicResource TextPrimary}" FontSize="14" HorizontalOptions="Center" />
                             </VerticalStackLayout>
                         </Grid>
                     </Grid>

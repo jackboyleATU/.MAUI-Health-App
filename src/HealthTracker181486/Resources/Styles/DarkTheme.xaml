@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="HealthTracker181486.Resources.Styles.DarkTheme">
+
+    <!-- Surfaces -->
+    <Color x:Key="Background">#151515</Color>
+    <Color x:Key="BackgroundLight">#1A1A1A</Color>
+    <Color x:Key="CardStroke">#313131</Color>
+    <Color x:Key="InputBackground">#2A2A2C</Color>
+    <Color x:Key="InputStroke">#3A3A3C</Color>
+    <Color x:Key="SelectedSegment">#3A3A3C</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#B5B3B8</Color>
+    <Color x:Key="TextMuted">#8E8E93</Color>
+
+    <!-- Ring and bar tracks behind each metric colour -->
+    <Color x:Key="FadedStepsColor">#2A3318</Color>
+    <Color x:Key="FadedCaloriesColor">#102B39</Color>
+    <Color x:Key="FadedSleepColor">#201540</Color>
+    <Color x:Key="FadedHeartRateColor">#1F0A0A</Color>
+    
+    <Color x:Key="ProgressTrack">#2A2A2C</Color>
+
+</ResourceDictionary>

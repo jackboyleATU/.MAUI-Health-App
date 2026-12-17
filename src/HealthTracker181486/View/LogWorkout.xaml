@@ -7,9 +7,9 @@
              x:Class="HealthTracker181486.View.LogWorkout"
              x:DataType="vm:LogWorkoutViewModel"
              Title="Log a workout"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ContentPage.Resources>
         <toolkit:IsStringNotNullOrEmptyConverter x:Key="HasText" />
@@ -17,14 +17,14 @@
 
         <Style x:Key="FieldBox" TargetType="Border">
             <Setter Property="StrokeThickness" Value="1" />
-            <Setter Property="Stroke" Value="#3A3A3C" />
+            <Setter Property="Stroke" Value="{DynamicResource InputStroke}" />
             <Setter Property="StrokeShape" Value="RoundRectangle 14" />
-            <Setter Property="BackgroundColor" Value="#2A2A2C" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="HeightRequest" Value="52" />
         </Style>
         <Style x:Key="FieldLabel" TargetType="Label">
-            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Margin" Value="4,16,0,4" />
         </Style>
@@ -42,7 +42,7 @@
 
                     <Label Text="Exercise" Style="{StaticResource FieldLabel}" Margin="4,0,0,4" />
                     <Border Style="{StaticResource FieldBox}">
-                        <Picker Title="Choose an exercise" TextColor="White" TitleColor="#6E6E73" FontSize="18"
+                        <Picker Title="Choose an exercise" TextColor="{DynamicResource TextPrimary}" TitleColor="{DynamicResource TextMuted}" FontSize="18"
                                 ItemsSource="{Binding Types}" ItemDisplayBinding="{Binding Name, x:DataType=models:ExerciseType}"
                                 SelectedItem="{Binding SelectedType}" SemanticProperties.Description="Exercise" />
                     </Border>
@@ -52,11 +52,11 @@
                     <Label Text="Started" Style="{StaticResource FieldLabel}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                         <Border Style="{StaticResource FieldBox}">
-                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="White" FontSize="18"
+                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                         SemanticProperties.Description="Start date" />
                         </Border>
                         <Border Grid.Column="1" Style="{StaticResource FieldBox}">
-                            <TimePicker Time="{Binding Time}" TextColor="White" FontSize="18"
+                            <TimePicker Time="{Binding Time}" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                         SemanticProperties.Description="Start time" />
                         </Border>
                     </Grid>
@@ -70,7 +70,7 @@
                                 <Setter Property="Stroke" Value="#FF5C5C" />
                             </DataTrigger>
                         </Border.Triggers>
-                        <Entry Text="{Binding DurationText}" Keyboard="Numeric" TextColor="White" FontSize="18"
+                        <Entry Text="{Binding DurationText}" Keyboard="Numeric" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                SemanticProperties.Description="Duration in minutes" />
                     </Border>
                     <Label Text="{Binding DurationError}" Style="{StaticResource ErrorLabel}"
@@ -84,20 +84,20 @@
                                     <Setter Property="Stroke" Value="#FF5C5C" />
                                 </DataTrigger>
                             </Border.Triggers>
-                            <Entry Text="{Binding DistanceText}" Keyboard="Numeric" TextColor="White" FontSize="18"
+                            <Entry Text="{Binding DistanceText}" Keyboard="Numeric" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                    SemanticProperties.Description="Distance in kilometres" />
                         </Border>
                         <Label Text="{Binding DistanceError}" Style="{StaticResource ErrorLabel}"
                                IsVisible="{Binding DistanceError, Converter={StaticResource HasText}}" />
                     </VerticalStackLayout>
 
-                    <Label Text="{Binding EstimateText}" TextColor="White" FontSize="18" FontAttributes="Bold" Margin="4,20,0,0" />
+                    <Label Text="{Binding EstimateText}" TextColor="{DynamicResource TextPrimary}" FontSize="18" FontAttributes="Bold" Margin="4,20,0,0" />
                 </VerticalStackLayout>
             </Border>
 
             <Button Text="Save workout" HeightRequest="56" CornerRadius="28" FontSize="18" BackgroundColor="#4F9249" TextColor="White"
                     Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" />
-            <Button Text="Cancel" HeightRequest="56" CornerRadius="28" FontSize="18" BackgroundColor="#3A3A3C" TextColor="White"
+            <Button Text="Cancel" HeightRequest="56" CornerRadius="28" FontSize="18" BackgroundColor="{DynamicResource SelectedSegment}" TextColor="{DynamicResource TextPrimary}"
                     Command="{Binding CancelCommand}" />
         </VerticalStackLayout>
     </ScrollView>
