@@ -11,7 +11,7 @@
 		<!-- Keep whatever test package versions the template created -->
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
 		<PackageReference Include="xunit" Version="2.9.3" />
-		<PackageReference Include="xunit.runner.visualstudio" Version="3.0.0" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
 
 		<!-- The same SQLite package as the app -->
 		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
