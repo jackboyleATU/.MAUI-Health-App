@@ -71,5 +71,21 @@ namespace HealthTracker181486.Services
             await _users.UpdateAsync(user);
             _currentUser = user;
         }
+
+        public async Task DeleteAllDataAsync()
+        {
+            var db = await _database.GetConnectionAsync();
+            await db.RunInTransactionAsync(tran =>
+            {
+                tran.DeleteAll<HealthMeasurement>();
+                tran.DeleteAll<ActivityInterval>();
+                tran.DeleteAll<SleepSession>();
+                tran.DeleteAll<ExerciseSession>();
+                tran.DeleteAll<Goal>();
+                tran.DeleteAll<User>();
+
+            });
+            _currentUser = null;
+        }
     }
 }

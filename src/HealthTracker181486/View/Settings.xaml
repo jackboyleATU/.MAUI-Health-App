@@ -62,14 +62,6 @@
             <Label Text="Health data" Style="{StaticResource SectionTitle}" />
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout>
-                    <Grid ColumnDefinitions="*,Auto" HeightRequest="64">
-                        <Label Text="Connect a device" Style="{StaticResource RowLabel}" />
-                        <Image Grid.Column="1" Source="chevronright.png" WidthRequest="20" HeightRequest="20" />
-                        <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnConnectDeviceTapped" />
-                        </Grid.GestureRecognizers>
-                    </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="64">
                         <Label Text="Delete all data" TextColor="#FF5C5C" FontSize="18" VerticalOptions="Center" />

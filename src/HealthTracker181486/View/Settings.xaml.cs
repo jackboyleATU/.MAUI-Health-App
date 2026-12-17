@@ -10,11 +10,6 @@ public partial class Settings : ContentPage
 		ThemePicker.SelectedIndex = 0;
     }
 
-	async void OnConnectDeviceTapped(object sender, TappedEventArgs e)
-	{
-		await DisplayAlertAsync("Connect a device", "This feature is not yet implemented.", "OK"); 
-	}
-
 	async void OnExportTapped(object sender, TappedEventArgs e)
 	{
 		bool export = await DisplayAlertAsync("Export Data", "Are you sure you want to export your data?", "Yes", "No");
