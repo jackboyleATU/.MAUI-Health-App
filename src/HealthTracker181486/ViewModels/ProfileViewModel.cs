@@ -12,11 +12,13 @@ namespace HealthTracker181486.ViewModels
     {
         readonly IProfileService _profile;
         readonly IExerciseService _exercise;
+        readonly ISettingsService _settings;
 
-        public ProfileViewModel(IProfileService profile, IExerciseService exercise)
+        public ProfileViewModel(IProfileService profile, IExerciseService exercise, ISettingsService settings)
         {
             _profile = profile;
             _exercise = exercise;
+            _settings = settings;
         }
 
         [ObservableProperty] string name = string.Empty;
@@ -39,8 +41,8 @@ namespace HealthTracker181486.ViewModels
             Email = user.Email;
             DateOfBirthText = user.DateOfBirth.ToString("d MMM yyyy");
             SexText = user.Sex == Sex.PreferNotToSay ? "Prefer not to say" : user.Sex.ToString();
-            HeightText = $"{user.HeightCm:0.#} cm";
-            WeightText = $"{user.WeightKg:0.#} kg";
+            HeightText = UnitFormatter.Height(user.HeightCm, _settings.Units);
+            WeightText = UnitFormatter.Weight(user.WeightKg, _settings.Units);
 
             double metres = user.HeightCm / 100;
             BmiText = (user.WeightKg / (metres * metres)).ToString("0.0");

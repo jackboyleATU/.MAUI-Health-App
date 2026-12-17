@@ -7,9 +7,9 @@
              x:DataType="vm:MeasurementsViewModel"
              x:Name="Page"
              Title="Measurements"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ContentPage.ToolbarItems>
         <ToolbarItem IconImageSource="plus.png" Text="Add measurement" Command="{Binding AddCommand}" />
@@ -17,7 +17,7 @@
 
     <Grid RowDefinitions="Auto,*" Padding="16,8,16,0">
         <Grid ColumnDefinitions="*,Auto" Margin="4,0,0,8">
-            <Label Text="Include wearable readings" TextColor="White" FontSize="16" VerticalOptions="Center" />
+            <Label Text="Include wearable readings" TextColor="{DynamicResource TextPrimary}" FontSize="16" VerticalOptions="Center" />
             <Switch Grid.Column="1" IsToggled="{Binding IncludeWearable}" OnColor="#4F9249"
                     SemanticProperties.Description="Include wearable readings" />
         </Grid>
@@ -32,11 +32,11 @@
                     <Border Style="{StaticResource Card}" Padding="16,12">
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
                             <VerticalStackLayout VerticalOptions="Center">
-                                <Label Text="{Binding Type.Name}" TextColor="White" FontSize="18" />
-                                <Label Text="{Binding DateText}" TextColor="#B5B3B8" FontSize="14" />
+                                <Label Text="{Binding Type.Name}" TextColor="{DynamicResource TextPrimary}" FontSize="18" />
+                                <Label Text="{Binding DateText}" TextColor="{DynamicResource TextSecondary}" FontSize="14" />
                             </VerticalStackLayout>
 
-                            <Label Grid.Column="1" Text="{Binding ValueText}" TextColor="White" FontSize="22"
+                            <Label Grid.Column="1" Text="{Binding ValueText}" TextColor="{DynamicResource TextPrimary}" FontSize="22"
                                    FontAttributes="Bold" VerticalOptions="Center" />
 
                             <Button Grid.Column="2" Text="Delete" FontSize="14"
@@ -53,7 +53,7 @@
             </CollectionView.ItemTemplate>
 
             <CollectionView.EmptyView>
-                <Label Text="No readings yet. Tap + to add one." TextColor="#B5B3B8" FontSize="16"
+                <Label Text="No readings yet. Tap + to add one." TextColor="{DynamicResource TextSecondary}" FontSize="16"
                        HorizontalTextAlignment="Center" Margin="24" />
             </CollectionView.EmptyView>
         </CollectionView>

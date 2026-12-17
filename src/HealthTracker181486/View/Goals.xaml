@@ -3,13 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:HealthTracker181486.Controls"
              xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HealthTracker181486.View.Goals"
              x:DataType="vm:GoalsViewModel"
              x:Name="Page"
              Title="Goals"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
@@ -18,20 +19,20 @@
             <Border Style="{StaticResource Card}" SemanticProperties.Description="{Binding SummaryText}">
                 <Grid ColumnDefinitions="*,Auto">
                     <VerticalStackLayout VerticalOptions="Center">
-                        <Label Text="Today" TextColor="#B5B3B8" FontSize="15" />
-                        <Label Text="{Binding SummaryText}" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Today" TextColor="{DynamicResource TextSecondary}" FontSize="15" />
+                        <Label Text="{Binding SummaryText}" TextColor="{DynamicResource TextPrimary}" FontSize="26" FontAttributes="Bold" />
                     </VerticalStackLayout>
                     <Grid Grid.Column="1">
-                        <Ellipse WidthRequest="80" HeightRequest="80" Stroke="#2A3318" StrokeThickness="8" />
+                        <Ellipse WidthRequest="80" HeightRequest="80" Stroke="{DynamicResource FadedStepsColor}" StrokeThickness="8" />
                         <Ellipse WidthRequest="80" HeightRequest="80" Stroke="{StaticResource StepsColor}" StrokeThickness="8"
                                  StrokeLineCap="Round" StrokeDashArray="{Binding SummaryRing}" Rotation="-90" />
-                        <Label Text="{Binding PercentText}" TextColor="White" FontSize="18" FontAttributes="Bold"
+                        <Label Text="{Binding PercentText}" TextColor="{DynamicResource TextPrimary}" FontSize="18" FontAttributes="Bold"
                                HorizontalOptions="Center" VerticalOptions="Center" />
                     </Grid>
                 </Grid>
             </Border>
 
-            <Label Text="Daily goals" TextColor="#B5B3B8" FontSize="16" Margin="12,8,0,0"
+            <Label Text="Daily goals" TextColor="{DynamicResource TextSecondary}" FontSize="16" Margin="12,8,0,0"
                    SemanticProperties.HeadingLevel="Level2" />
 
             <!-- One card per goal -->
@@ -41,9 +42,10 @@
                         <Border Style="{StaticResource Card}" SemanticProperties.Description="{Binding Description}">
                             <VerticalStackLayout Spacing="14">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                    <Image Source="{Binding Icon}" WidthRequest="32" HeightRequest="32" />
-                                    <Label Grid.Column="1" Text="{Binding Name}" TextColor="White" FontSize="20" VerticalOptions="Center" />
-                                    <Label Grid.Column="2" Text="{Binding ProgressText}" TextColor="#B5B3B8" FontSize="15" VerticalOptions="Center">
+                                    <Image Source="{Binding Icon}" WidthRequest="32" HeightRequest="32">
+                                    </Image>
+                                    <Label Grid.Column="1" Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="20" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding ProgressText}" TextColor="{DynamicResource TextSecondary}" FontSize="15" VerticalOptions="Center">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding Progress.IsMet}" Value="True">
                                                 <Setter Property="TextColor" Value="{StaticResource StepsColor}" />
@@ -51,7 +53,8 @@
                                         </Label.Triggers>
                                     </Label>
                                 </Grid>
-                                <controls:RoundedProgressBar Progress="{Binding Progress.Fraction}" ProgressColor="{Binding Color}" />
+                                <controls:RoundedProgressBar Progress="{Binding Progress.Fraction}" ProgressColor="{Binding Color}"
+                                    TrackColor="{DynamicResource ProgressTrack}" />
                             </VerticalStackLayout>
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding BindingContext.EditCommand, Source={x:Reference Page}, x:DataType=ContentPage}"

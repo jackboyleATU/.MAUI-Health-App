@@ -5,16 +5,16 @@
              x:Class="HealthTracker181486.View.ExerciseActive"
              x:DataType="vm:ExerciseActiveViewModel"
              Title="{Binding ExerciseName}"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <Grid RowDefinitions="*,Auto" Padding="16,0,16,32">
 
         <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
                                SemanticProperties.Description="{Binding TimeText, StringFormat='Elapsed time {0}'}">
-            <Label Text="{Binding TimeText}" TextColor="White" FontSize="64" FontFamily="OpenSansRegular" />
-            <Label Text="{Binding HundredthsText}" TextColor="LightGray" FontSize="28" />
+            <Label Text="{Binding TimeText}" TextColor="{DynamicResource TextPrimary}" FontSize="64" FontFamily="OpenSansRegular" />
+            <Label Text="{Binding HundredthsText}" TextColor="{DynamicResource TextSecondary}" FontSize="28" />
         </HorizontalStackLayout>
 
         <VerticalStackLayout Grid.Row="1" Spacing="24">
@@ -41,7 +41,7 @@
                 </Button>
             </HorizontalStackLayout>
 
-            <Button Text="Finish and save" HeightRequest="56" CornerRadius="28" BackgroundColor="#3A3A3C" TextColor="White"
+            <Button Text="Finish and save" HeightRequest="56" CornerRadius="28" BackgroundColor="{DynamicResource SelectedSegment}" TextColor="{DynamicResource TextPrimary}"
                     FontSize="18" Command="{Binding FinishCommand}" IsEnabled="{Binding HasStarted}" />
         </VerticalStackLayout>
     </Grid>

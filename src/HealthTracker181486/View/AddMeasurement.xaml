@@ -7,9 +7,9 @@
              x:Class="HealthTracker181486.View.AddMeasurement"
              x:DataType="vm:AddMeasurementViewModel"
              Title="Add measurement"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ContentPage.Resources>
         <toolkit:IsStringNotNullOrEmptyConverter x:Key="HasText" />
@@ -17,14 +17,14 @@
 
         <Style x:Key="FieldBox" TargetType="Border">
             <Setter Property="StrokeThickness" Value="1" />
-            <Setter Property="Stroke" Value="#3A3A3C" />
+            <Setter Property="Stroke" Value="{DynamicResource InputStroke}" />
             <Setter Property="StrokeShape" Value="RoundRectangle 14" />
-            <Setter Property="BackgroundColor" Value="#2A2A2C" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
             <Setter Property="Padding" Value="12,0" />
             <Setter Property="HeightRequest" Value="52" />
         </Style>
         <Style x:Key="FieldLabel" TargetType="Label">
-            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="Margin" Value="4,16,0,4" />
         </Style>
@@ -48,7 +48,7 @@
                                 <Setter Property="Stroke" Value="#FF5C5C" />
                             </DataTrigger>
                         </Border.Triggers>
-                        <Picker Title="Choose a measurement" TextColor="White" TitleColor="#6E6E73" FontSize="18"
+                        <Picker Title="Choose a measurement" TextColor="{DynamicResource TextPrimary}" TitleColor="{DynamicResource TextMuted}" FontSize="18"
                                 ItemsSource="{Binding Types}"
                                 SelectedItem="{Binding SelectedType}"
                                 SemanticProperties.Description="Measurement type" />
@@ -66,22 +66,22 @@
                         </Border.Triggers>
                         <Grid ColumnDefinitions="*,Auto">
                             <Entry Text="{Binding ValueText}" Keyboard="Numeric" Placeholder="Enter a value"
-                                   TextColor="White" PlaceholderColor="#6E6E73" FontSize="18" VerticalOptions="Center"
+                                   TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}" FontSize="18" VerticalOptions="Center"
                                    SemanticProperties.Description="Value"
                                    SemanticProperties.Hint="{Binding HintText}" />
-                            <Label Grid.Column="1" Text="{Binding UnitText}" TextColor="#B5B3B8" FontSize="16"
+                            <Label Grid.Column="1" Text="{Binding UnitText}" TextColor="{DynamicResource TextSecondary}" FontSize="16"
                                    VerticalOptions="Center" />
                         </Grid>
                     </Border>
                     <Label Text="{Binding ValueError}" Style="{StaticResource ErrorLabel}"
                            IsVisible="{Binding ValueError, Converter={StaticResource HasText}}" />
-                    <Label Text="{Binding HintText}" TextColor="#8E8E93" FontSize="13" Margin="4,8,0,0" />
+                    <Label Text="{Binding HintText}" TextColor="{DynamicResource TextMuted}" FontSize="13" Margin="4,8,0,0" />
 
                     <!-- When it was taken -->
                     <Label Text="Recorded" Style="{StaticResource FieldLabel}" />
                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                         <Border Style="{StaticResource FieldBox}">
-                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="White" FontSize="18"
+                            <DatePicker Date="{Binding Date}" MaximumDate="{Binding Today}" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                         SemanticProperties.Description="Date recorded" />
                         </Border>
                         <Border Grid.Column="1" Style="{StaticResource FieldBox}">
@@ -90,7 +90,7 @@
                                     <Setter Property="Stroke" Value="#FF5C5C" />
                                 </DataTrigger>
                             </Border.Triggers>
-                            <TimePicker Time="{Binding Time}" TextColor="White" FontSize="18"
+                            <TimePicker Time="{Binding Time}" TextColor="{DynamicResource TextPrimary}" FontSize="18"
                                         SemanticProperties.Description="Time recorded" />
                         </Border>
                     </Grid>
@@ -104,7 +104,7 @@
                     BackgroundColor="#4F9249" TextColor="White"
                     Command="{Binding SaveCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" />
             <Button Text="Cancel" HeightRequest="56" CornerRadius="28" FontSize="18"
-                    BackgroundColor="#3A3A3C" TextColor="White"
+                    BackgroundColor="{DynamicResource SelectedSegment}" TextColor="{DynamicResource TextPrimary}"
                     Command="{Binding CancelCommand}" />
         </VerticalStackLayout>
     </ScrollView>

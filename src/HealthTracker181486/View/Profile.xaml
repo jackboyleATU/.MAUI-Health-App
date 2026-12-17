@@ -5,9 +5,9 @@
              x:DataType="vm:ProfileViewModel"
              x:Class="HealthTracker181486.View.Profile"
              Title="Profile"
-             Shell.TitleColor="white"
-             Shell.ForegroundColor="white"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Edit" Command="{Binding EditCommand}" />
@@ -15,23 +15,23 @@
 
     <ContentPage.Resources>
         <Style x:Key="RowName" TargetType="Label">
-            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="FontSize" Value="18" />
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
         <Style x:Key="RowValue" TargetType="Label">
-            <Setter Property="TextColor" Value="white" />
+            <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
             <Setter Property="FontSize" Value="18" />
             <Setter Property="VerticalOptions" Value="Center" />
             <Setter Property="HorizontalOptions" Value="End" />
         </Style>
         <Style x:Key="Divider" TargetType="BoxView">
             <Setter Property="HeightRequest" Value="1" />
-            <Setter Property="Color" Value="#3A3A3C" />
+            <Setter Property="Color" Value="{DynamicResource InputStroke}" />
             <Setter Property="VerticalOptions" Value="End" />
         </Style>
         <Style x:Key="SectionTitle" TargetType="Label">
-            <Setter Property="TextColor" Value="#B5B3B8" />
+            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
             <Setter Property="FontSize" Value="16" />
             <Setter Property="Margin" Value="12,8,0,0" />
         </Style>
@@ -43,13 +43,13 @@
             <!-- Basic Info Section -->
             <VerticalStackLayout Spacing="6" Margin="0,8,0,8">
                 <Image Source="profilepic.png" WidthRequest="110" HeightRequest="110" HorizontalOptions="Center" />
-                <Label Text="{Binding Name}" TextColor="white" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
-                <Label Text="{Binding Email}" TextColor="#B5B3B8" FontSize="15" HorizontalOptions="Center" />
+                <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="{Binding Email}" TextColor="{DynamicResource TextSecondary}" FontSize="15" HorizontalOptions="Center" />
             </VerticalStackLayout>
             
             <!-- Personal Details -->
             <Label Text="Personal details" Style="{StaticResource SectionTitle}" />
-            <Border StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 28" BackgroundColor="{StaticResource BackgroundLight}" Padding="20,4">
+            <Border StrokeThickness="2" Stroke="{DynamicResource CardStroke}" StrokeShape="RoundRectangle 28" BackgroundColor="{DynamicResource BackgroundLight}" Padding="20,4">
                 <VerticalStackLayout>
                     <Grid ColumnDefinitions="*,Auto" HeightRequest="60">
                         <Label Text="Date of Birth" Style="{StaticResource RowName}" />
@@ -78,22 +78,22 @@
             
             <!-- Summary Statistics -->
             <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                <Border StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
+                <Border StrokeThickness="2" Stroke="{DynamicResource CardStroke}" StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="{Binding BmiText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="BMI" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
+                        <Label Text="{Binding BmiText}" TextColor="{DynamicResource TextPrimary}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="BMI" TextColor="{DynamicResource TextSecondary}" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="1" StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
+                <Border Grid.Column="1" StrokeThickness="2" Stroke="{DynamicResource CardStroke}" StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="{Binding WorkoutCountText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Workouts" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
+                        <Label Text="{Binding WorkoutCountText}" TextColor="{DynamicResource TextPrimary}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Workouts" TextColor="{DynamicResource TextSecondary}" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="2" StrokeThickness="2" Stroke="#313131" StrokeShape="RoundRectangle 20" BackgroundColor="{StaticResource BackgroundLight}" Padding="12,16">
+                <Border Grid.Column="2" StrokeThickness="2" Stroke="{DynamicResource CardStroke}" StrokeShape="RoundRectangle 20" BackgroundColor="{DynamicResource BackgroundLight}" Padding="12,16">
                     <VerticalStackLayout HorizontalOptions="Center">
-                        <Label Text="{Binding AgeText}" TextColor="White" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
-                        <Label Text="Age" TextColor="#B5B3B8" FontSize="13" HorizontalOptions="Center" />
+                        <Label Text="{Binding AgeText}" TextColor="{DynamicResource TextPrimary}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="Age" TextColor="{DynamicResource TextSecondary}" FontSize="13" HorizontalOptions="Center" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>

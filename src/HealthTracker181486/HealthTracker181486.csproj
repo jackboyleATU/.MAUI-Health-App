@@ -74,6 +74,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Resources\Styles\LightTheme.xaml.cs">
+	    <DependentUpon>LightTheme.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="View\ExerciseList.xaml.cs">
 	    <DependentUpon>ExerciseList.xaml</DependentUpon>
 	  </Compile>
@@ -94,6 +97,12 @@
 	
 
 	<ItemGroup>
+	  <MauiXaml Update="Resources\Styles\LightTheme.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\Styles\DarkTheme.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="View\About.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

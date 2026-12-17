@@ -16,5 +16,7 @@ namespace HealthTracker181486.Services
         Task<User> CreateProfileAsync(User user, bool generateSampleData = true);
 
         Task UpdateProfileAsync(User user);
+
+        Task DeleteAllDataAsync();
     }
 }

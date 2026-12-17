@@ -42,6 +42,7 @@ namespace HealthTracker181486
             builder.Services.AddSingleton<IGoalService, GoalService>();
             builder.Services.AddSingleton<IExerciseService, ExerciseService>();
             builder.Services.AddSingleton<IMeasurementService, MeasurementService>();
+            builder.Services.AddSingleton<IExportService, ExportService>();
 
 
             builder.Services.AddTransient<MainPage>();
@@ -70,6 +71,8 @@ namespace HealthTracker181486
             builder.Services.AddTransient<AddMeasurementViewModel>();
             builder.Services.AddTransient<Trends>();
             builder.Services.AddTransient<TrendsViewModel>();
+            builder.Services.AddTransient<Settings>();
+            builder.Services.AddTransient<SettingsViewModel>();
 
             return builder.Build();
         }

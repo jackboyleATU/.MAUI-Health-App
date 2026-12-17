@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:HealthTracker181486.ViewModels"
              xmlns:services="clr-namespace:HealthTracker181486.Services"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="HealthTracker181486.View.ExerciseList"
              x:DataType="vm:ExerciseHistoryViewModel"
              Title="Exercise"
-             Shell.TitleColor="White"
-             Shell.ForegroundColor="White"
-             BackgroundColor="{StaticResource Background}">
+             Shell.TitleColor="{DynamicResource TextPrimary}"
+             Shell.ForegroundColor="{DynamicResource TextPrimary}"
+             BackgroundColor="{DynamicResource Background}">
 
     <ContentPage.ToolbarItems>
         <ToolbarItem IconImageSource="plus.png" Text="Start exercise" Command="{Binding AddCommand}" />
@@ -19,8 +20,8 @@
 
         <CollectionView.Header>
             <VerticalStackLayout Padding="0,16" Spacing="4">
-                <Label Text="Last 7 days" TextColor="#B5B3B8" FontSize="15" />
-                <Label Text="{Binding WeekSummary}" TextColor="White" FontSize="22" FontAttributes="Bold" />
+                <Label Text="Last 7 days" TextColor="{DynamicResource TextSecondary}" FontSize="15" />
+                <Label Text="{Binding WeekSummary}" TextColor="{DynamicResource TextPrimary}" FontSize="22" FontAttributes="Bold" />
             </VerticalStackLayout>
         </CollectionView.Header>
 
@@ -33,14 +34,18 @@
                 <Border Style="{StaticResource Card}" Padding="16"
                         SemanticProperties.Description="{Binding Type.Name, StringFormat='{0} workout'}">
                     <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
-                        <Image Source="{Binding Type.IconValue}" WidthRequest="48" HeightRequest="48" />
+                        <Image Source="{Binding Type.IconValue}" WidthRequest="48" HeightRequest="48">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="{AppThemeBinding Light=#1C1C1E, Dark=#FFFFFF}" />
+                            </Image.Behaviors>
+                        </Image>
                         <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="{Binding Type.Name}" TextColor="White" FontSize="20" />
-                            <Label Text="{Binding DateText}" TextColor="#B5B3B8" FontSize="14" />
+                            <Label Text="{Binding Type.Name}" TextColor="{DynamicResource TextPrimary}" FontSize="20" />
+                            <Label Text="{Binding DateText}" TextColor="{DynamicResource TextSecondary}" FontSize="14" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
-                            <Label Text="{Binding DurationText}" TextColor="White" FontSize="20" HorizontalTextAlignment="End" />
-                            <Label Text="{Binding DetailText}" TextColor="#B5B3B8" FontSize="14" HorizontalTextAlignment="End" />
+                            <Label Text="{Binding DurationText}" TextColor="{DynamicResource TextPrimary}" FontSize="20" HorizontalTextAlignment="End" />
+                            <Label Text="{Binding DetailText}" TextColor="{DynamicResource TextSecondary}" FontSize="14" HorizontalTextAlignment="End" />
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
@@ -49,9 +54,9 @@
 
         <CollectionView.EmptyView>
             <VerticalStackLayout Padding="24" Spacing="16" HorizontalOptions="Center">
-                <Label Text="No workouts yet" TextColor="White" FontSize="20" HorizontalTextAlignment="Center" />
+                <Label Text="No workouts yet" TextColor="{DynamicResource TextPrimary}" FontSize="20" HorizontalTextAlignment="Center" />
                 <Button Text="Start an exercise" Command="{Binding AddCommand}" BackgroundColor="#4F9249"
-                        TextColor="White" CornerRadius="24" HeightRequest="48" />
+                        TextColor="{DynamicResource TextPrimary}" CornerRadius="24" HeightRequest="48" />
             </VerticalStackLayout>
         </CollectionView.EmptyView>
     </CollectionView>
