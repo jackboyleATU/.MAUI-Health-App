@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="HealthTracker181486.Tests/HealthTracker181486.Tests.csproj" Id="11f5e7ba-6a4b-4ec6-a41c-123f626f0c73" />
   <Project Path="src/HealthTracker181486/HealthTracker181486.csproj">
     <Deploy Solution="Debug|*" />
   </Project>

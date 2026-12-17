@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Keep whatever test package versions the template created -->
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.0.0" />
+
+		<!-- The same SQLite package as the app -->
+		<PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
+	</ItemGroup>
+
+	<!-- The app's platform-independent code, compiled into the tests -->
+	<ItemGroup>
+		<Compile Include="..\src\HealthTracker181486\Models\**\*.cs" Link="App\Models\%(RecursiveDir)%(Filename)%(Extension)" />
+		<Compile Include="..\src\HealthTracker181486\Data\**\*.cs" Link="App\Data\%(RecursiveDir)%(Filename)%(Extension)" />
+		<Compile Include="..\src\HealthTracker181486\Services\*.cs"
+				 Exclude="..\src\HealthTracker181486\Services\SettingsService.cs;..\src\HealthTracker181486\Services\ExportService.cs;..\src\HealthTracker181486\Services\FeedbackService.cs"
+				 Link="App\Services\%(Filename)%(Extension)" />
+	</ItemGroup>
+
+</Project>

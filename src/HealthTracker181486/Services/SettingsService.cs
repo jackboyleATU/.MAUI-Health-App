@@ -4,8 +4,6 @@ using System.Text;
 
 namespace HealthTracker181486.Services
 {
-    public enum UnitSystem { Metric = 0, Imperial = 1 }
-    public enum ThemePreference { System = 0, Light = 1, Dark = 2 }
     
     public interface ISettingsService
     {
