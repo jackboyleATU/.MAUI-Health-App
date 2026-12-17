@@ -17,6 +17,6 @@ namespace HealthTracker181486.Services
         }
 
         public static string Distance(double km, UnitSystem units) =>
-            units == UnitSystem.Imperial ? $"{km * 0.621371:0.#} mi" : $"{km:0.#} km";
+            units == UnitSystem.Imperial ? $"{km * 0.621371:0.##} mi" : $"{km:0.##} km";
     }
 }
