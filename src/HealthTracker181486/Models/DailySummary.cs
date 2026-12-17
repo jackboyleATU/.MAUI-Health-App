@@ -4,6 +4,7 @@ using System.Text;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>One day's totals, calculated from stored records.</summary>
     public class DailySummary
     {
         public DateTime Date { get; init; }

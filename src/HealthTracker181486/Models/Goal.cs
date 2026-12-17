@@ -5,6 +5,8 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>A user's daily target for one goal type. Changing a goal deactivates the old row and adds a new one, so past targets are kept.</summary>
+
 
     [Table("Goal")]
     public class Goal

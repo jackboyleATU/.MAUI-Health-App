@@ -5,7 +5,7 @@ using System.Text;
 
 namespace HealthTracker181486.Models
 {
-    
+    /// <summary>One period of sleep. Its minutes count towards the day it ended on.</summary>
 
     [Table("SleepSession")]
     public class SleepSession

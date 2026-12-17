@@ -5,6 +5,8 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>Lookup table of exercise kinds (Walking, Running, …). Sessions reference a type instead of repeating its name and settings.</summary>
+
     [Table("ExerciseType")]
     public class ExerciseType
     {

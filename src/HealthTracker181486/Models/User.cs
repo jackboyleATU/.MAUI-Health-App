@@ -5,6 +5,7 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>Sex options on the profile form. Stored as an integer.</summary>
     public enum Sex
     {
         NotSpecified = 0,
@@ -13,6 +14,8 @@ namespace HealthTracker181486.Models
 
         PreferNotToSay = 3
     }
+
+    /// <summary>The app's single user profile. Every health record links back to it through UserId.</summary>
 
     [Table("User")]
     public class User

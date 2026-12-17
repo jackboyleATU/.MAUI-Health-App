@@ -5,6 +5,8 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>A single health reading such as heart rate, blood oxygen or weight.</summary>
+
 
     [Table("HealthMeasurement")]
     public class HealthMeasurement

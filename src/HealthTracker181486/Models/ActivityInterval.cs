@@ -5,12 +5,14 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    // <summary>Wearable activity for one 30-minutes slot.</summary>
+    
     [Table("ActivityInterval")]
     public class ActivityInterval
     {
         [PrimaryKey, AutoIncrement]
         public int Id { get; set; }
-        
+
         [Indexed]
         public int UserId { get; set; }
 

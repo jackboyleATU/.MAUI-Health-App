@@ -5,6 +5,8 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>Lookup table of goal kinds with their unit and the allowed range of targets.</summary>
+
     [Table("GoalTypes")]
     public class GoalType
     {

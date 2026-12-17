@@ -20,7 +20,7 @@ namespace HealthTracker181486.ViewModels
         [ObservableProperty] bool isSelected;
     }
 
-    public record TrendStat(string Name, string ValueText, string ChangeText, Color ChangeColor, string Description);
+    public record TrendStat(HealthMetric Metric, string Name, string ValueText, string ChangeText, Color ChangeColor, string Description); 
     public record BestItem(string Icon, string Title, string DateText, string ValueText);
 
     public partial class TrendsViewModel : ObservableObject
@@ -82,6 +82,11 @@ namespace HealthTracker181486.ViewModels
             UpdateChart();
         }
 
+        /// <summary>Opens the detail page for the tapped average, as the CA1 feedback suggested.</summary>
+        [RelayCommand]
+        Task OpenMetricAsync(TrendStat stat) =>
+            Shell.Current.GoToAsync($"MetricDetail?metric={stat.Metric}");
+
         [RelayCommand]
         async Task LoadAsync()
         {
@@ -101,7 +106,7 @@ namespace HealthTracker181486.ViewModels
 
                 bool good = change is null || (metric == HealthMetric.HeartRate ? change <= 0 : change >= 0);
                 string changeText = change is double pct ? $"{(pct >= 0 ? "▲" : "▼")} {Math.Abs(pct):0}%" : "-";
-                Stats.Add(new TrendStat(NameOf(metric), Format(metric, now) + PerDay(metric), changeText, good ? Good : Bad, $"{NameOf(metric)}: average {Format(metric, now)}, {(change is double p ? $"{(p >= 0 ? "up" : "down")} {Math.Abs(p):0} percent" : "no previous data")}"));
+                Stats.Add(new TrendStat(metric, NameOf(metric), Format(metric, now) + PerDay(metric), changeText, good ? Good : Bad, $"{NameOf(metric)}: average {Format(metric, now)}, {(change is double p ? $"{(p >= 0 ? "up" : "down")} {Math.Abs(p):0} percent" : "no previous data")}"));
             }
 
             BuildInsight(changes);

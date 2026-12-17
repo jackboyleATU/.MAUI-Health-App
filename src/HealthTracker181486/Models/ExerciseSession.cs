@@ -5,6 +5,8 @@ using SQLite;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>A single workout, either timed with the stopwatch, logged manually or recorded by the wearable.</summary>
+
     [Table("ExerciseSession")]
     public class ExerciseSession
     {

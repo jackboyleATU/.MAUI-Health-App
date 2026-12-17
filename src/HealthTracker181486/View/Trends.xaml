@@ -81,6 +81,10 @@
                                 <Label Text="{Binding ValueText}" Style="{StaticResource StatValue}" />
                                 <Label Text="{Binding ChangeText}" TextColor="{Binding ChangeColor}" FontSize="14" />
                             </VerticalStackLayout>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BindingContext.OpenMetricCommand, Source={x:Reference Page}, x:DataType=ContentPage}"
+                          CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>

@@ -5,6 +5,8 @@ using System.Text;
 
 namespace HealthTracker181486.Models
 {
+    /// <summary>Lookup table of measurement kinds with their unit and valid range. Adding a new kind of reading only needs a new row here.</summary>
+
     [Table("MeasurementType")]
     public class MeasurementType
     {
