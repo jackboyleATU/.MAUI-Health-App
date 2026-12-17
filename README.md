@@ -1,6 +1,6 @@
 # HealthTrack
 
-![Tests](https://github.com/jackboylATU/.MAUI-Health-App/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/jackboyleATU/.MAUI-Health-App/actions/workflows/tests.yml/badge.svg)
 
 A cross-platform health tracker for **Android** and **Windows**, built with .NET MAUI (.NET 10).
 
