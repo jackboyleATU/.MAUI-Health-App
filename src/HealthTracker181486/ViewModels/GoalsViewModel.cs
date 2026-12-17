@@ -5,7 +5,6 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HealthTracker181486.Services;
-using Xamarin.Google.Crypto.Tink.Proto;
 
 namespace HealthTracker181486.ViewModels
 {

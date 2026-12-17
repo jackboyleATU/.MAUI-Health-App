@@ -68,6 +68,8 @@ namespace HealthTracker181486
             builder.Services.AddTransient<MeasurementsViewModel>();
             builder.Services.AddTransient<AddMeasurement>();
             builder.Services.AddTransient<AddMeasurementViewModel>();
+            builder.Services.AddTransient<Trends>();
+            builder.Services.AddTransient<TrendsViewModel>();
 
             return builder.Build();
         }
